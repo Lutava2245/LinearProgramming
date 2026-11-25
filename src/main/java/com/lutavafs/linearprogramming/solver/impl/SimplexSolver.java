@@ -1,8 +1,8 @@
 package com.lutavafs.linearprogramming.solver.impl;
 
+import com.lutavafs.linearprogramming.domain.common.enums.OptimizationType;
 import com.lutavafs.linearprogramming.domain.simplex.enums.ConstraintType;
-import com.lutavafs.linearprogramming.domain.simplex.enums.OptimizationType;
-import com.lutavafs.linearprogramming.domain.simplex.enums.StatusResult;
+import com.lutavafs.linearprogramming.domain.simplex.enums.SimplexStatusResult;
 import com.lutavafs.linearprogramming.domain.simplex.model.*;
 import com.lutavafs.linearprogramming.exception.SimplexConvergenceException;
 import com.lutavafs.linearprogramming.solver.Solver;
@@ -34,8 +34,8 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
     /**
      * Calcula o resultado do Simplex para um problema de Simplex dado.
      * <p>
-     * O cálculo do Simplex envolve a criação do {@link Tableau} inicial, a iteração
-     * através de {@link Iteration}, e a determinação do {@link StatusResult}.
+     * O cálculo do Simplex envolve a criação do {@link SimplexTableau} inicial, a iteração
+     * através de {@link SimplexIteration}, e a determinação do {@link SimplexStatusResult}.
      * </p>
      * 
      * @param problem problema de Simplex a ser resolvido.
@@ -43,23 +43,23 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      */
     @Override
     public SimplexResult calculate(SimplexProblem problem) {
-        List<Iteration> iterations = new ArrayList<>();
+        List<SimplexIteration> iterations = new ArrayList<>();
 
-        createTableau(problem);
-        iterations.add(getIteration(problem, "Inicial"));
+        SimplexTableau tableau = createTableau(problem);
+        iterations.add(getIteration(problem, tableau, "Inicial"));
 
-        if (problem.getTableau().haveArtificialVariables()) {
-            resetZRow(problem.getTableau());
+        if (tableau.haveArtificialVariables()) {
+            resetZRow(tableau);
         }
 
-        StatusResult status = iterate(problem, iterations);
+        SimplexStatusResult status = iterate(problem, tableau, iterations);
 
-        iterations.add(getIteration(problem, "Final"));
-        return getResult(problem, iterations, status);
+        iterations.add(getIteration(problem, tableau, "Final"));
+        return getResult(problem, tableau, iterations, status);
     }
 
     /**
-     * Cria o {@link Tableau} inicial para o problema de Programação Linear no
+     * Cria o {@link SimplexTableau} inicial para o problema de Programação Linear no
      * Método Simplex.
      * <p>
      * O processo de construção compreende as seguintes etapas:
@@ -81,7 +81,7 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      * @param problem o problema de Programação Linear para o qual o tableau será
      *                criado.
      */
-    protected void createTableau(SimplexProblem problem) {
+    protected SimplexTableau createTableau(SimplexProblem problem) {
         int numX = problem.getObjectiveFunction().length;
         int numS = 0;
         int numA = 0;
@@ -185,11 +185,11 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
             matrix[i][totalColumns - 1] = rhs;
         }
 
-        problem.setTableau(new Tableau(
+        return new SimplexTableau(
                 rowZ,
                 matrix,
                 columnNames,
-                basicIndexes));
+                basicIndexes);
     }
 
     private ConstraintType flip(ConstraintType type) {
@@ -210,7 +210,7 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      * 
      * @param tableau a tabela Simplex cuja linha Z será reiniciada.
      */
-    protected void resetZRow(Tableau tableau) {
+    protected void resetZRow(SimplexTableau tableau) {
         for (int i = 0; i < tableau.getBasicIndexes().length; i++) {
             if (tableau.getColumnNames()[tableau.getBasicIndexes()[i]].startsWith("a")) {
                 for (int j = 0; j < tableau.getRowZ().length; j++) {
@@ -233,40 +233,40 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      * @param problem    problema de Simplex a ser iterado.
      * @param iterations lista para armazenar as iterações do processo de Simplex.
      * @return o status do resultado após a iteração.
-     * @see Tableau#pivot()
-     * @see #findPivotColumn(Tableau)
-     * @see #findPivotRow(Tableau)
+     * @see SimplexTableau#pivot()
+     * @see #findPivotColumn(SimplexTableau)
+     * @see #findPivotRow(SimplexTableau)
      */
-    protected StatusResult iterate(SimplexProblem problem, List<Iteration> iterations) {
+    protected SimplexStatusResult iterate(SimplexProblem problem, SimplexTableau tableau, List<SimplexIteration> iterations) {
         int currentIteration = 0;
 
         while (currentIteration < MAX_ITERATIONS) {
-            BigMCoefficient lowestCoefficient = findPivotColumn(problem.getTableau());
+            BigMCoefficient lowestCoefficient = findPivotColumn(tableau);
 
             if (!lowestCoefficient.isStrictlyNegative())
-                return StatusResult.OPTIMAL;
+                return SimplexStatusResult.OPTIMAL;
 
-            findPivotRow(problem.getTableau());
+            findPivotRow(tableau);
 
-            if (problem.getTableau().getPivotRow() == -1) {
-                final int rightHandColumn = problem.getTableau().getColumnNames().length - 1;
+            if (tableau.getPivotRow() == -1) {
+                final int rightHandColumn = tableau.getColumnNames().length - 1;
 
-                for (int i = 0; i < problem.getTableau().getBasicIndexes().length; i++) {
-                    String variableName = problem.getTableau()
-                            .getColumnNames()[problem.getTableau().getBasicIndexes()[i]];
+                for (int i = 0; i < tableau.getBasicIndexes().length; i++) {
+                    String variableName = tableau
+                            .getColumnNames()[tableau.getBasicIndexes()[i]];
 
                     if (variableName.startsWith("a")
-                            && problem.getTableau().getMatrix()[i][rightHandColumn] > MathHelper.EPSILON) {
-                        return StatusResult.INFEASIBLE;
+                            && tableau.getMatrix()[i][rightHandColumn] > MathHelper.EPSILON) {
+                        return SimplexStatusResult.INFEASIBLE;
                     }
                 }
 
-                return StatusResult.UNBOUNDED;
+                return SimplexStatusResult.UNBOUNDED;
             }
 
             currentIteration++;
-            iterations.add(getIteration(problem, "Iteração " + currentIteration));
-            problem.getTableau().pivot();
+            iterations.add(getIteration(problem, tableau, "Iteração " + currentIteration));
+            tableau.pivot();
         }
 
         throw new SimplexConvergenceException(iterations);
@@ -287,7 +287,7 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      * @return o índice da coluna pivô selecionada, ou um valor sentinela se o ótimo
      *         foi atingido.
      */
-    protected BigMCoefficient findPivotColumn(Tableau tableau) {
+    protected BigMCoefficient findPivotColumn(SimplexTableau tableau) {
         BigMCoefficient lowestCoefficient = new BigMCoefficient(Double.MAX_VALUE, Double.MAX_VALUE);
         for (int i = 1; i < tableau.getRowZ().length - 1; i++) {
             BigMCoefficient coefficient = tableau.getRowZ()[i];
@@ -319,7 +319,7 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      * 
      * @param tableau tabela Simplex onde será encontrada a linha pivô.
      */
-    protected void findPivotRow(Tableau tableau) {
+    protected void findPivotRow(SimplexTableau tableau) {
         int pivotColumn = tableau.getPivotColumn();
         int chosenRow = -1;
         double lowest = Double.MAX_VALUE;
@@ -352,12 +352,10 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      * 
      * @param problem problema de Simplex para o qual a iteração será retornada.
      * @param title   título da iteração ("Inicial", "Iteração", "Final").
-     * @return uma instância de {@link Iteration} representando a iteração atual do
+     * @return uma instância de {@link SimplexIteration} representando a iteração atual do
      *         processo de Simplex.
      */
-    private Iteration getIteration(SimplexProblem problem, String title) {
-        Tableau tableau = problem.getTableau();
-
+    private SimplexIteration getIteration(SimplexProblem problem, SimplexTableau tableau, String title) {
         String[] rowNames = new String[tableau.getMatrix().length + 1];
         String[][] matrix = new String[tableau.getMatrix().length + 1][tableau.getMatrix()[0].length];
 
@@ -376,7 +374,7 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
             rowNames[i + 1] = tableau.getColumnNames()[tableau.getBasicIndexes()[i]];
         }
 
-        return new Iteration(
+        return new SimplexIteration(
                 title,
                 title.equals("Final") ? new int[] { -1, -1 }
                         : new int[] { tableau.getPivotColumn(), tableau.getPivotRow() },
@@ -402,12 +400,11 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      *         do
      *         processo de Simplex.
      */
-    private SimplexResult getResult(SimplexProblem problem, List<Iteration> iterations, StatusResult status) {
-        Tableau tableau = problem.getTableau();
+    private SimplexResult getResult(SimplexProblem problem, SimplexTableau tableau, List<SimplexIteration> iterations, SimplexStatusResult status) {
         final int rightHandColumn = tableau.getColumnNames().length - 1;
         Map<String, String> variableValues = getVariableValues(tableau);
 
-        if (status == StatusResult.UNBOUNDED) {
+        if (status == SimplexStatusResult.UNBOUNDED) {
             return new SimplexResult(iterations, status.getTitle(), problem.getOptimizationType().getTitle(), "NA",
                     variableValues);
         }
@@ -416,7 +413,7 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
             String variableName = tableau.getColumnNames()[tableau.getBasicIndexes()[i]];
 
             if (variableName.startsWith("a") && tableau.getMatrix()[i][rightHandColumn] > MathHelper.EPSILON) {
-                return new SimplexResult(iterations, StatusResult.INFEASIBLE.getTitle(),
+                return new SimplexResult(iterations, SimplexStatusResult.INFEASIBLE.getTitle(),
                         problem.getOptimizationType().getTitle(), MathHelper.formatDouble(0), variableValues);
             }
         }
@@ -426,7 +423,7 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
                 BigMCoefficient coefficient = tableau.getRowZ()[j];
                 if (Math.abs(coefficient.bigM()) < MathHelper.EPSILON
                         && Math.abs(coefficient.value()) < MathHelper.EPSILON) {
-                    status = StatusResult.MULTIPLE_OPTIMAL;
+                    status = SimplexStatusResult.MULTIPLE_OPTIMAL;
                     break;
                 }
             }
@@ -451,7 +448,7 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      * @param tableau tabela Simplex contendo os dados do problema.
      * @return um mapa com os nomes e valores das variáveis de decisão.
      */
-    private @NonNull Map<String, String> getVariableValues(Tableau tableau) {
+    private @NonNull Map<String, String> getVariableValues(SimplexTableau tableau) {
         Map<String, String> variableValues = new TreeMap<>((v1, v2) -> {
             String prefix1 = v1.replaceAll("\\d+", "");
             String prefix2 = v2.replaceAll("\\d+", "");

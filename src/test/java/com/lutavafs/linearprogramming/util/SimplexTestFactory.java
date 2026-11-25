@@ -1,10 +1,10 @@
 package com.lutavafs.linearprogramming.util;
 
+import com.lutavafs.linearprogramming.domain.common.enums.OptimizationType;
 import com.lutavafs.linearprogramming.domain.simplex.enums.ConstraintType;
-import com.lutavafs.linearprogramming.domain.simplex.enums.OptimizationType;
-import com.lutavafs.linearprogramming.domain.simplex.enums.StatusResult;
+import com.lutavafs.linearprogramming.domain.simplex.enums.SimplexStatusResult;
 import com.lutavafs.linearprogramming.domain.simplex.model.Constraint;
-import com.lutavafs.linearprogramming.domain.simplex.model.Iteration;
+import com.lutavafs.linearprogramming.domain.simplex.model.SimplexIteration;
 import com.lutavafs.linearprogramming.domain.simplex.model.SimplexProblem;
 import com.lutavafs.linearprogramming.domain.simplex.model.SimplexResult;
 import com.lutavafs.linearprogramming.solver.impl.SimplexSolver;
@@ -53,7 +53,7 @@ public class SimplexTestFactory {
     public static @NonNull SimplexResult getMaxExampleResult() {
         return new SimplexResult(
                 List.of(
-                        new Iteration(
+                        new SimplexIteration(
                                 "Inicial",
                                 new int[] { -1, -1 },
                                 new String[] { "Z", "s1", "a1", "a2" },
@@ -64,7 +64,7 @@ public class SimplexTestFactory {
                                         { "0", "2", "1", "3", "4", "0", "-1", "1", "0", "24" },
                                         { "0", "1", "2", "0", "1", "0", "0", "0", "1", "15" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 1",
                                 new int[] { 4, 1 },
                                 new String[] { "Z", "s1", "a1", "a2" },
@@ -75,7 +75,7 @@ public class SimplexTestFactory {
                                         { "0", "2", "1", "3", "4", "0", "-1", "1", "0", "24" },
                                         { "0", "1", "2", "0", "1", "0", "0", "0", "1", "15" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 2",
                                 new int[] { 2, 2 },
                                 new String[] { "Z", "s1", "x4", "a2" },
@@ -86,7 +86,7 @@ public class SimplexTestFactory {
                                         { "0", "1/2", "1/4", "3/4", "1", "0", "-1/4", "1/4", "0", "6" },
                                         { "0", "1/2", "7/4", "-3/4", "0", "0", "1/4", "-1/4", "1", "9" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 3",
                                 new int[] { 1, 1 },
                                 new String[] { "Z", "s1", "x4", "x2" },
@@ -97,7 +97,7 @@ public class SimplexTestFactory {
                                         { "0", "3/7", "0", "6/7", "1", "0", "-2/7", "2/7", "-1/7", "33/7" },
                                         { "0", "2/7", "1", "-3/7", "0", "0", "1/7", "-1/7", "4/7", "36/7" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 4",
                                 new int[] { 6, 2 },
                                 new String[] { "Z", "s1", "x1", "x2" },
@@ -108,7 +108,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "0", "2", "7/3", "0", "-2/3", "2/3", "-1/3", "11" },
                                         { "0", "0", "1", "-1", "-2/3", "0", "1/3", "-1/3", "2/3", "2" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 5",
                                 new int[] { 3, 0 },
                                 new String[] { "Z", "s1", "x1", "s2" },
@@ -119,7 +119,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "2", "0", "1", "0", "0", "0", "1", "15" },
                                         { "0", "0", "3", "-3", "-2", "0", "1", "-1", "2", "6" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 6",
                                 new int[] { 4, 1 },
                                 new String[] { "Z", "x3", "x1", "s2" },
@@ -130,7 +130,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "2", "0", "1", "0", "0", "0", "1", "15" },
                                         { "0", "0", "0", "0", "-2", "3", "1", "-1", "-1", "21" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Final",
                                 new int[] { -1, -1 },
                                 new String[] { "Z", "x3", "x4", "s2" },
@@ -141,7 +141,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "2", "0", "1", "0", "0", "0", "1", "15" },
                                         { "0", "2", "4", "0", "0", "3", "1", "-1", "1", "51" }
                                 })),
-                StatusResult.OPTIMAL.getTitle(),
+                SimplexStatusResult.OPTIMAL.getTitle(),
                 OptimizationType.MAXIMIZATION.getTitle(),
                 "105",
                 Map.of(
@@ -188,7 +188,7 @@ public class SimplexTestFactory {
     public static @NonNull SimplexResult getMinExampleResult() {
         return new SimplexResult(
                 List.of(
-                        new Iteration(
+                        new SimplexIteration(
                                 "Inicial",
                                 new int[] { -1, -1 },
                                 new String[] { "-Z", "s1", "a1", "a2" },
@@ -199,7 +199,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "2", "1", "2", "0", "-1", "1", "0", "20" },
                                         { "0", "3", "0", "2", "2", "0", "0", "0", "1", "30" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 1",
                                 new int[] { 1, 2 },
                                 new String[] { "-Z", "s1", "a1", "a2" },
@@ -210,7 +210,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "2", "1", "2", "0", "-1", "1", "0", "20" },
                                         { "0", "3", "0", "2", "2", "0", "0", "0", "1", "30" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 2",
                                 new int[] { 2, 1 },
                                 new String[] { "-Z", "s1", "a1", "x1" },
@@ -221,7 +221,7 @@ public class SimplexTestFactory {
                                         { "0", "0", "2", "1/3", "4/3", "0", "-1", "1", "-1/3", "10" },
                                         { "0", "1", "0", "2/3", "2/3", "0", "0", "0", "1/3", "10" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Final",
                                 new int[] { -1, -1 },
                                 new String[] { "-Z", "s1", "x2", "x1" },
@@ -232,7 +232,7 @@ public class SimplexTestFactory {
                                         { "0", "0", "1", "1/6", "2/3", "0", "-1/2", "1/2", "-1/6", "5" },
                                         { "0", "1", "0", "2/3", "2/3", "0", "0", "0", "1/3", "10" }
                                 })),
-                StatusResult.OPTIMAL.getTitle(),
+                SimplexStatusResult.OPTIMAL.getTitle(),
                 OptimizationType.MINIMIZATION.getTitle(),
                 "40",
                 Map.of(
@@ -279,7 +279,7 @@ public class SimplexTestFactory {
     public static @NonNull SimplexResult getMultipleOptimalExampleResult() {
         return new SimplexResult(
                 List.of(
-                        new Iteration(
+                        new SimplexIteration(
                                 "Inicial",
                                 new int[] { -1, -1 },
                                 new String[] { "Z", "s1", "s2" },
@@ -289,7 +289,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "2", "1", "0", "10" },
                                         { "0", "1", "1", "0", "1", "6" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 1",
                                 new int[] { 2, 0 },
                                 new String[] { "Z", "s1", "s2" },
@@ -299,7 +299,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "2", "1", "0", "10" },
                                         { "0", "1", "1", "0", "1", "6" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Final",
                                 new int[] { -1, -1 },
                                 new String[] { "Z", "x2", "s2" },
@@ -309,7 +309,7 @@ public class SimplexTestFactory {
                                         { "0", "1/2", "1", "1/2", "0", "5" },
                                         { "0", "1/2", "0", "-1/2", "1", "1" }
                                 })),
-                StatusResult.MULTIPLE_OPTIMAL.getTitle(),
+                SimplexStatusResult.MULTIPLE_OPTIMAL.getTitle(),
                 OptimizationType.MAXIMIZATION.getTitle(),
                 "20",
                 Map.of(
@@ -350,7 +350,7 @@ public class SimplexTestFactory {
     public static @NonNull SimplexResult getInfeasibleExampleResult() {
         return new SimplexResult(
                 List.of(
-                        new Iteration(
+                        new SimplexIteration(
                                 "Inicial",
                                 new int[] { -1, -1 },
                                 new String[] { "Z", "s1", "a1" },
@@ -360,7 +360,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "1", "1", "0", "0", "5" },
                                         { "0", "1", "1", "0", "-1", "1", "10" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 1",
                                 new int[] { 1, 0 },
                                 new String[] { "Z", "s1", "a1" },
@@ -370,7 +370,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "1", "1", "0", "0", "5" },
                                         { "0", "1", "1", "0", "-1", "1", "10" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Final",
                                 new int[] { -1, -1 },
                                 new String[] { "Z", "x1", "a1" },
@@ -380,7 +380,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "1", "1", "0", "0", "5" },
                                         { "0", "0", "0", "-1", "-1", "1", "5" }
                                 })),
-                StatusResult.INFEASIBLE.getTitle(),
+                SimplexStatusResult.INFEASIBLE.getTitle(),
                 OptimizationType.MAXIMIZATION.getTitle(),
                 "0",
                 Map.of(
@@ -422,7 +422,7 @@ public class SimplexTestFactory {
     public static @NonNull SimplexResult getUnboundedExampleResult() {
         return new SimplexResult(
                 List.of(
-                        new Iteration(
+                        new SimplexIteration(
                                 "Inicial",
                                 new int[] { -1, -1 },
                                 new String[] { "Z", "s1", "s2" },
@@ -432,7 +432,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "-1", "1", "0", "10" },
                                         { "0", "2", "-1", "0", "1", "40" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 1",
                                 new int[] { 1, 0 },
                                 new String[] { "Z", "s1", "s2" },
@@ -442,7 +442,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "-1", "1", "0", "10" },
                                         { "0", "2", "-1", "0", "1", "40" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Iteração 2",
                                 new int[] { 2, 1 },
                                 new String[] { "Z", "x1", "s2" },
@@ -452,7 +452,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "-1", "1", "0", "10" },
                                         { "0", "0", "1", "-2", "1", "20" }
                                 }),
-                        new Iteration(
+                        new SimplexIteration(
                                 "Final",
                                 new int[] { -1, -1 },
                                 new String[] { "Z", "x1", "x2" },
@@ -462,7 +462,7 @@ public class SimplexTestFactory {
                                         { "0", "1", "0", "-1", "1", "30" },
                                         { "0", "0", "1", "-2", "1", "20" }
                                 })),
-                StatusResult.UNBOUNDED.getTitle(),
+                SimplexStatusResult.UNBOUNDED.getTitle(),
                 OptimizationType.MAXIMIZATION.getTitle(),
                 "NA",
                 Map.of(

@@ -1,8 +1,9 @@
 package com.lutavafs.linearprogramming.solver.impl;
 
 import com.lutavafs.linearprogramming.domain.simplex.model.BigMCoefficient;
-import com.lutavafs.linearprogramming.domain.simplex.model.Iteration;
+import com.lutavafs.linearprogramming.domain.simplex.model.SimplexIteration;
 import com.lutavafs.linearprogramming.domain.simplex.model.SimplexProblem;
+import com.lutavafs.linearprogramming.domain.simplex.model.SimplexTableau;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -25,7 +26,7 @@ public class SimplexSolverTests {
     @DisplayName("Deve criar o tableau quando receber o problema de minimização")
     public void createTableauTest() {
         SimplexProblem problem = getMinExample();
-        solver.createTableau(problem);
+        SimplexTableau tableau = solver.createTableau(problem);
 
         BigMCoefficient[] rowZ = {
                 new BigMCoefficient(1, 0),
@@ -47,18 +48,18 @@ public class SimplexSolverTests {
         String[] columnNames = { "-Z", "x1", "x2", "x3", "x4", "s1", "s2", "a1", "a2", "RHS" };
         int[] basicIndexes = { 5, 7, 8 };
 
-        assertArrayEquals(rowZ, problem.getTableau().getRowZ());
-        assertMatrixEquals(matrix, problem.getTableau().getMatrix());
-        assertArrayEquals(columnNames, problem.getTableau().getColumnNames());
-        assertArrayEquals(basicIndexes, problem.getTableau().getBasicIndexes());
+        assertArrayEquals(rowZ, tableau.getRowZ());
+        assertMatrixEquals(matrix, tableau.getMatrix());
+        assertArrayEquals(columnNames, tableau.getColumnNames());
+        assertArrayEquals(basicIndexes, tableau.getBasicIndexes());
     }
 
     @Test
     @DisplayName("Deve resetar a linha Z do tableau quando receber o problema de minimização")
     public void resetZRowTest() {
         SimplexProblem problem = getMinExample();
-        solver.createTableau(problem);
-        solver.resetZRow(problem.getTableau());
+        SimplexTableau tableau = solver.createTableau(problem);
+        solver.resetZRow(tableau);
 
         BigMCoefficient[] rowZ = {
                 new BigMCoefficient(1, 0),
@@ -73,18 +74,18 @@ public class SimplexSolverTests {
                 new BigMCoefficient(0, -50)
         };
 
-        assertArrayEquals(rowZ, problem.getTableau().getRowZ());
+        assertArrayEquals(rowZ, tableau.getRowZ());
     }
 
     @Test
     @DisplayName("Deve encontrar a coluna pivô, a linha pivô e pivotear o tableau quando receber o problema de minimização")
     public void pivotTest() {
         SimplexProblem problem = getMinExample();
-        solver.createTableau(problem);
-        solver.resetZRow(problem.getTableau());
-        solver.findPivotColumn(problem.getTableau());
-        solver.findPivotRow(problem.getTableau());
-        problem.getTableau().pivot();
+        SimplexTableau tableau = solver.createTableau(problem);
+        solver.resetZRow(tableau);
+        solver.findPivotColumn(tableau);
+        solver.findPivotRow(tableau);
+        tableau.pivot();
 
         BigMCoefficient[] rowZ = {
                 new BigMCoefficient(1, 0),
@@ -104,24 +105,24 @@ public class SimplexSolverTests {
                 { 0, 1, 0, 2.0 / 3, 2.0 / 3, 0, 0, 0, 1.0 / 3, 10 }
         };
 
-        assertEquals(1, problem.getTableau().getPivotColumn());
-        assertEquals(2, problem.getTableau().getPivotRow());
-        assertArrayEquals(rowZ, problem.getTableau().getRowZ());
-        assertMatrixEquals(matrix, problem.getTableau().getMatrix());
+        assertEquals(1, tableau.getPivotColumn());
+        assertEquals(2, tableau.getPivotRow());
+        assertArrayEquals(rowZ, tableau.getRowZ());
+        assertMatrixEquals(matrix, tableau.getMatrix());
     }
 
     @Test
     @DisplayName("Deve iterar o tableau até encontrar a solução ótima quando receber o problema de minimização")
     public void iterateTest() {
         SimplexProblem problem = getMinExample();
-        List<Iteration> iterations = new ArrayList<>();
+        List<SimplexIteration> iterations = new ArrayList<>();
 
-        solver.createTableau(problem);
-        solver.resetZRow(problem.getTableau());
-        solver.iterate(problem, iterations);
+        SimplexTableau tableau = solver.createTableau(problem);
+        solver.resetZRow(tableau);
+        solver.iterate(problem, tableau, iterations);
 
-        List<Iteration> iterationsExpected = List.of(
-                new Iteration(
+        List<SimplexIteration> iterationsExpected = List.of(
+                new SimplexIteration(
                         "Iteração 1",
                         new int[] { 1, 2 },
                         new String[] { "-Z", "s1", "a1", "a2" },
@@ -132,7 +133,7 @@ public class SimplexSolverTests {
                                 { "0", "1", "2", "1", "2", "0", "-1", "1", "0", "20" },
                                 { "0", "3", "0", "2", "2", "0", "0", "0", "1", "30" }
                         }),
-                new Iteration(
+                new SimplexIteration(
                         "Iteração 2",
                         new int[] { 2, 1 },
                         new String[] { "-Z", "s1", "a1", "x1" },

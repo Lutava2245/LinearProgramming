@@ -8,11 +8,11 @@ import lombok.Data;
  * Representa uma iteração do Tableau durante cálculo do simplex.
  *
  * @see SimplexSolver
- * @see Tableau
+ * @see SimplexTableau
  */
 @AllArgsConstructor
 @Data
-public class Iteration {
+public class SimplexIteration {
     /**
      * Título da Iteração. Pode ser {@code Inicial}, {@code Iteração N} ou
      * {@code Final}.

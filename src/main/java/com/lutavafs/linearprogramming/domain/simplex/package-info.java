@@ -5,7 +5,7 @@
  * Esta camada é independente de framework web e encapsula toda a lógica
  * matemática do sistema. A arquitetura interna é dividida entre:
  * <ul>
- * <li><b>{@link com.lutavafs.linearprogramming.domain.simplex.model.Tableau}:</b>
+ * <li><b>{@link com.lutavafs.linearprogramming.domain.simplex.model.SimplexTableau}:</b>
  * Representação matricial das equações e operações de pivoteamento (Eliminação
  * de Gauss-Jordan).</li>
  * <li><b>{@link com.lutavafs.linearprogramming.domain.simplex.model.BigMCoefficient}:</b>
@@ -20,7 +20,7 @@
  * consulte o guia teórico do projeto em {@code docs/simplex.md}.
  *
  * @see com.lutavafs.linearprogramming.solver.impl.SimplexSolver
- * @see com.lutavafs.linearprogramming.domain.simplex.model.Tableau
+ * @see com.lutavafs.linearprogramming.domain.simplex.model.SimplexTableau
  * @since 1.0
  */
 package com.lutavafs.linearprogramming.domain.simplex;

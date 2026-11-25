@@ -1,6 +1,6 @@
 package com.lutavafs.linearprogramming.domain.simplex.model;
 
-import com.lutavafs.linearprogramming.domain.simplex.enums.StatusResult;
+import com.lutavafs.linearprogramming.domain.simplex.enums.SimplexStatusResult;
 import com.lutavafs.linearprogramming.solver.impl.SimplexSolver;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -19,12 +19,12 @@ public class SimplexResult {
     /**
      * Iterações do Tableau feitas durante o processo de Simplex.
      */
-    private List<Iteration> iterations;
+    private List<SimplexIteration> iterations;
 
     /**
      * Status do resultado do Simplex.
      *
-     * @see StatusResult#getTitle()
+     * @see SimplexStatusResult#getTitle()
      */
     private String status;
 

@@ -1,7 +1,5 @@
 package com.lutavafs.linearprogramming.domain.simplex.model;
 
-import java.util.List;
-
 import com.lutavafs.linearprogramming.solver.impl.SimplexSolver;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +26,7 @@ import lombok.Setter;
 @RequiredArgsConstructor
 @Getter
 @Setter
-public class Tableau {
+public class SimplexTableau {
     /**
      * Representa a primeira linha do Tableau. Este array contém os
      * valores das variáveis na Função Objetivo {@code Z} ou {@code -Z}.

@@ -1,6 +1,5 @@
 package com.lutavafs.linearprogramming.domain.simplex.model;
 
-import com.lutavafs.linearprogramming.domain.simplex.enums.OptimizationType;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -9,6 +8,8 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
+
+import com.lutavafs.linearprogramming.domain.common.enums.OptimizationType;
 
 /**
  * Representa um problema de programação linear que utiliza o método Simplex.
@@ -54,9 +55,4 @@ public class SimplexProblem {
     @NonNull
     private List<Constraint> constraints;
 
-    /**
-     * Tableau pré-definido como {@code null} para ser
-     * instanciado e utilizado nos cálculos do Simplex.
-     */
-    private Tableau tableau = null;
 }

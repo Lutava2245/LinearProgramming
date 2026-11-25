@@ -1,6 +1,6 @@
 package com.lutavafs.linearprogramming.handler;
 
-import com.lutavafs.linearprogramming.domain.simplex.enums.StatusResult;
+import com.lutavafs.linearprogramming.domain.simplex.enums.SimplexStatusResult;
 import com.lutavafs.linearprogramming.domain.simplex.model.SimplexResult;
 import com.lutavafs.linearprogramming.exception.SimplexConvergenceException;
 import org.springframework.ui.Model;
@@ -33,7 +33,7 @@ public class GlobalExceptionHandler {
     public String handleSimplexConvergence(SimplexConvergenceException ex, Model model) {
         SimplexResult errorResult = new SimplexResult(
                 ex.getIterations(),
-                StatusResult.DEGENERATE_CYCLING.getTitle(),
+                SimplexStatusResult.DEGENERATE_CYCLING.getTitle(),
                 "-",
                 "NA",
                 Collections.emptyMap());

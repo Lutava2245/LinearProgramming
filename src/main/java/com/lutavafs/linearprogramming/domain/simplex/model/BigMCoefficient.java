@@ -22,7 +22,7 @@ import java.util.Objects;
  * @param value valor numérico real do coeficiente do Tableau.
  * @param bigM  número de valores artificiais {@code M} do coeficiente do
  *              Tableau.
- * @see Tableau
+ * @see SimplexTableau
  * @see Constraint
  */
 public record BigMCoefficient(double value, double bigM) {

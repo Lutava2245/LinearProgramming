@@ -22,7 +22,7 @@ import lombok.Getter;
  */
 @Getter
 @AllArgsConstructor
-public enum StatusResult {
+public enum SimplexStatusResult {
     OPTIMAL("Solução ótima"),
     MULTIPLE_OPTIMAL("Múltiplas Soluções"),
     INFEASIBLE("Inviável"),
