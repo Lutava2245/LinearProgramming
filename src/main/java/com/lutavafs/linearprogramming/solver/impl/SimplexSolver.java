@@ -359,6 +359,11 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
         String[] rowNames = new String[tableau.getMatrix().length + 1];
         String[][] matrix = new String[tableau.getMatrix().length + 1][tableau.getMatrix()[0].length];
 
+        BigMCoefficient rhs = tableau.getRowZ()[tableau.getRowZ().length - 1];
+        if (problem.getOptimizationType() == OptimizationType.MINIMIZATION) {
+            rhs = new BigMCoefficient(-rhs.value(), -rhs.bigM());
+        }
+
         for (int i = 0; i < tableau.getRowZ().length; i++) {
             matrix[0][i] = tableau.getRowZ()[i].toString();
         }
@@ -380,7 +385,8 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
                         : new int[] { tableau.getPivotColumn(), tableau.getPivotRow() },
                 rowNames,
                 tableau.getColumnNames(),
-                matrix);
+                matrix,
+                rhs.toString());
     }
 
     /**

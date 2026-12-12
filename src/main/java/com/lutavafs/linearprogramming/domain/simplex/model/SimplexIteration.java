@@ -38,4 +38,9 @@ public class SimplexIteration {
      * Matriz dos valores das variáveis do Tableau.
      */
     String[][] matrix;
+
+    /**
+     * Valor atual do Z
+     */
+    String currentZ;
 }

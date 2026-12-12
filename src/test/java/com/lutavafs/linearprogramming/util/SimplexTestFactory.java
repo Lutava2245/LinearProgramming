@@ -63,7 +63,8 @@ public class SimplexTestFactory {
                                         { "0", "1", "1", "1", "1", "1", "0", "0", "0", "20" },
                                         { "0", "2", "1", "3", "4", "0", "-1", "1", "0", "24" },
                                         { "0", "1", "2", "0", "1", "0", "0", "0", "1", "15" }
-                                }),
+                                },
+                                "0"),
                         new SimplexIteration(
                                 "Iteração 1",
                                 new int[] { 4, 1 },
@@ -74,7 +75,8 @@ public class SimplexTestFactory {
                                         { "0", "1", "1", "1", "1", "1", "0", "0", "0", "20" },
                                         { "0", "2", "1", "3", "4", "0", "-1", "1", "0", "24" },
                                         { "0", "1", "2", "0", "1", "0", "0", "0", "1", "15" }
-                                }),
+                                },
+                                "-39M"),
                         new SimplexIteration(
                                 "Iteração 2",
                                 new int[] { 2, 2 },
@@ -85,7 +87,8 @@ public class SimplexTestFactory {
                                         { "0", "1/2", "3/4", "1/4", "0", "1", "1/4", "-1/4", "0", "14" },
                                         { "0", "1/2", "1/4", "3/4", "1", "0", "-1/4", "1/4", "0", "6" },
                                         { "0", "1/2", "7/4", "-3/4", "0", "0", "1/4", "-1/4", "1", "9" }
-                                }),
+                                },
+                                "36-9M"),
                         new SimplexIteration(
                                 "Iteração 3",
                                 new int[] { 1, 1 },
@@ -96,7 +99,8 @@ public class SimplexTestFactory {
                                         { "0", "2/7", "0", "4/7", "0", "1", "1/7", "-1/7", "-3/7", "71/7" },
                                         { "0", "3/7", "0", "6/7", "1", "0", "-2/7", "2/7", "-1/7", "33/7" },
                                         { "0", "2/7", "1", "-3/7", "0", "0", "1/7", "-1/7", "4/7", "36/7" }
-                                }),
+                                },
+                                "342/7"),
                         new SimplexIteration(
                                 "Iteração 4",
                                 new int[] { 6, 2 },
@@ -107,7 +111,8 @@ public class SimplexTestFactory {
                                         { "0", "0", "0", "0", "-2/3", "1", "1/3", "-1/3", "-1/3", "7" },
                                         { "0", "1", "0", "2", "7/3", "0", "-2/3", "2/3", "-1/3", "11" },
                                         { "0", "0", "1", "-1", "-2/3", "0", "1/3", "-1/3", "2/3", "2" }
-                                }),
+                                },
+                                "63"),
                         new SimplexIteration(
                                 "Iteração 5",
                                 new int[] { 3, 0 },
@@ -118,7 +123,8 @@ public class SimplexTestFactory {
                                         { "0", "0", "-1", "1", "0", "1", "0", "0", "-1", "5" },
                                         { "0", "1", "2", "0", "1", "0", "0", "0", "1", "15" },
                                         { "0", "0", "3", "-3", "-2", "0", "1", "-1", "2", "6" }
-                                }),
+                                },
+                                "75"),
                         new SimplexIteration(
                                 "Iteração 6",
                                 new int[] { 4, 1 },
@@ -129,7 +135,8 @@ public class SimplexTestFactory {
                                         { "0", "0", "-1", "1", "0", "1", "0", "0", "-1", "5" },
                                         { "0", "1", "2", "0", "1", "0", "0", "0", "1", "15" },
                                         { "0", "0", "0", "0", "-2", "3", "1", "-1", "-1", "21" }
-                                }),
+                                },
+                                "90"),
                         new SimplexIteration(
                                 "Final",
                                 new int[] { -1, -1 },
@@ -140,7 +147,8 @@ public class SimplexTestFactory {
                                         { "0", "0", "-1", "1", "0", "1", "0", "0", "-1", "5" },
                                         { "0", "1", "2", "0", "1", "0", "0", "0", "1", "15" },
                                         { "0", "2", "4", "0", "0", "3", "1", "-1", "1", "51" }
-                                })),
+                                },
+                                "105")),
                 SimplexStatusResult.OPTIMAL.getTitle(),
                 OptimizationType.MAXIMIZATION.getTitle(),
                 "105",
@@ -198,7 +206,8 @@ public class SimplexTestFactory {
                                         { "0", "2", "1", "3", "1", "1", "0", "0", "0", "40" },
                                         { "0", "1", "2", "1", "2", "0", "-1", "1", "0", "20" },
                                         { "0", "3", "0", "2", "2", "0", "0", "0", "1", "30" }
-                                }),
+                                },
+                                "0"),
                         new SimplexIteration(
                                 "Iteração 1",
                                 new int[] { 1, 2 },
@@ -209,7 +218,8 @@ public class SimplexTestFactory {
                                         { "0", "2", "1", "3", "1", "1", "0", "0", "0", "40" },
                                         { "0", "1", "2", "1", "2", "0", "-1", "1", "0", "20" },
                                         { "0", "3", "0", "2", "2", "0", "0", "0", "1", "30" }
-                                }),
+                                },
+                                "50M"),
                         new SimplexIteration(
                                 "Iteração 2",
                                 new int[] { 2, 1 },
@@ -220,7 +230,8 @@ public class SimplexTestFactory {
                                         { "0", "0", "1", "5/3", "-1/3", "1", "0", "0", "-2/3", "20" },
                                         { "0", "0", "2", "1/3", "4/3", "0", "-1", "1", "-1/3", "10" },
                                         { "0", "1", "0", "2/3", "2/3", "0", "0", "0", "1/3", "10" }
-                                }),
+                                },
+                                "30+10M"),
                         new SimplexIteration(
                                 "Final",
                                 new int[] { -1, -1 },
@@ -231,7 +242,8 @@ public class SimplexTestFactory {
                                         { "0", "0", "0", "3/2", "-1", "1", "1/2", "-1/2", "-1/2", "15" },
                                         { "0", "0", "1", "1/6", "2/3", "0", "-1/2", "1/2", "-1/6", "5" },
                                         { "0", "1", "0", "2/3", "2/3", "0", "0", "0", "1/3", "10" }
-                                })),
+                                },
+                                "40")),
                 SimplexStatusResult.OPTIMAL.getTitle(),
                 OptimizationType.MINIMIZATION.getTitle(),
                 "40",
@@ -288,7 +300,8 @@ public class SimplexTestFactory {
                                         { "1", "-2", "-4", "0", "0", "0" },
                                         { "0", "1", "2", "1", "0", "10" },
                                         { "0", "1", "1", "0", "1", "6" }
-                                }),
+                                },
+                                "0"),
                         new SimplexIteration(
                                 "Iteração 1",
                                 new int[] { 2, 0 },
@@ -298,7 +311,8 @@ public class SimplexTestFactory {
                                         { "1", "-2", "-4", "0", "0", "0" },
                                         { "0", "1", "2", "1", "0", "10" },
                                         { "0", "1", "1", "0", "1", "6" }
-                                }),
+                                },
+                                "0"),
                         new SimplexIteration(
                                 "Final",
                                 new int[] { -1, -1 },
@@ -308,7 +322,8 @@ public class SimplexTestFactory {
                                         { "1", "0", "0", "2", "0", "20" },
                                         { "0", "1/2", "1", "1/2", "0", "5" },
                                         { "0", "1/2", "0", "-1/2", "1", "1" }
-                                })),
+                                },
+                                "20")),
                 SimplexStatusResult.MULTIPLE_OPTIMAL.getTitle(),
                 OptimizationType.MAXIMIZATION.getTitle(),
                 "20",
@@ -359,7 +374,8 @@ public class SimplexTestFactory {
                                         { "1", "-3", "-2", "0", "0", "M", "0" },
                                         { "0", "1", "1", "1", "0", "0", "5" },
                                         { "0", "1", "1", "0", "-1", "1", "10" }
-                                }),
+                                },
+                                "0"),
                         new SimplexIteration(
                                 "Iteração 1",
                                 new int[] { 1, 0 },
@@ -369,7 +385,8 @@ public class SimplexTestFactory {
                                         { "1", "-3-M", "-2-M", "0", "M", "0", "-10M" },
                                         { "0", "1", "1", "1", "0", "0", "5" },
                                         { "0", "1", "1", "0", "-1", "1", "10" }
-                                }),
+                                },
+                                "-10M"),
                         new SimplexIteration(
                                 "Final",
                                 new int[] { -1, -1 },
@@ -379,7 +396,8 @@ public class SimplexTestFactory {
                                         { "1", "0", "1", "3+M", "M", "0", "15-5M" },
                                         { "0", "1", "1", "1", "0", "0", "5" },
                                         { "0", "0", "0", "-1", "-1", "1", "5" }
-                                })),
+                                },
+                                "15-5M")),
                 SimplexStatusResult.INFEASIBLE.getTitle(),
                 OptimizationType.MAXIMIZATION.getTitle(),
                 "0",
@@ -431,7 +449,8 @@ public class SimplexTestFactory {
                                         { "1", "-2", "-1", "0", "0", "0" },
                                         { "0", "1", "-1", "1", "0", "10" },
                                         { "0", "2", "-1", "0", "1", "40" }
-                                }),
+                                },
+                                "0"),
                         new SimplexIteration(
                                 "Iteração 1",
                                 new int[] { 1, 0 },
@@ -441,7 +460,8 @@ public class SimplexTestFactory {
                                         { "1", "-2", "-1", "0", "0", "0" },
                                         { "0", "1", "-1", "1", "0", "10" },
                                         { "0", "2", "-1", "0", "1", "40" }
-                                }),
+                                },
+                                "0"),
                         new SimplexIteration(
                                 "Iteração 2",
                                 new int[] { 2, 1 },
@@ -451,7 +471,8 @@ public class SimplexTestFactory {
                                         { "1", "0", "-3", "2", "0", "20" },
                                         { "0", "1", "-1", "1", "0", "10" },
                                         { "0", "0", "1", "-2", "1", "20" }
-                                }),
+                                },
+                                "20"),
                         new SimplexIteration(
                                 "Final",
                                 new int[] { -1, -1 },
@@ -461,7 +482,8 @@ public class SimplexTestFactory {
                                         { "1", "0", "0", "-4", "3", "80" },
                                         { "0", "1", "0", "-1", "1", "30" },
                                         { "0", "0", "1", "-2", "1", "20" }
-                                })),
+                                },
+                                "80")),
                 SimplexStatusResult.UNBOUNDED.getTitle(),
                 OptimizationType.MAXIMIZATION.getTitle(),
                 "NA",

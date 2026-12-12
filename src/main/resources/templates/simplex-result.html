@@ -65,13 +65,16 @@
                      class="group bg-white rounded-lg shadow-sm border border-zinc-200 overflow-hidden">
 
                 <summary class="bg-zinc-100/80 px-6 py-4 text-lg font-semibold text-zinc-800 cursor-pointer flex justify-between items-center hover:bg-zinc-200/80 transition-colors list-none [&::-webkit-details-marker]:hidden">
-                        <span>
-                            <span th:text="${tableauStat.count}">1</span>.
-                            <span th:text="${tableau.title}">Título da Tabela</span>
-                        </span>
-                    <svg class="w-5 h-5 text-zinc-500 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
+                    <span>
+                        <span th:text="${tableauStat.count}">1</span>.
+                        <span th:text="${tableau.title}">Título da Tabela</span>
+                    </span>
+                    <span class="flex justify-between items-center gap-2">
+                        Z = <span th:text="${tableau.currentZ}">Valor de Z</span>
+                        <svg class="w-5 h-5 text-zinc-500 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </span>
                 </summary>
 
                 <div class="p-6 overflow-x-auto">
