@@ -2,6 +2,7 @@ package com.lutavafs.linearprogramming.domain.simplex.model;
 
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
@@ -45,6 +46,7 @@ public class SimplexProblem {
     @NonNull
     @NotNull
     @NotEmpty
+    @Size(max = 15, min = 2)
     private Double[] objectiveFunction;
 
     /**
@@ -53,6 +55,7 @@ public class SimplexProblem {
     @NotNull
     @NotEmpty
     @NonNull
+    @Size(max = 15, min = 1)
     private List<Constraint> constraints;
 
 }

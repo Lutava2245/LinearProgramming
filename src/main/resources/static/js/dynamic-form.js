@@ -1,9 +1,41 @@
 function addField() {
-    const coefficientCount = parseInt(document.getElementById('coefficient-count').value) || 0;
-    const constraintCount = parseInt(document.getElementById('constraint-count').value) || 0;
-
+    const coeffInput = document.getElementById('coefficient-count');
+    const constrInput = document.getElementById('constraint-count');
     const containerObjective = document.getElementById('container-objective-function');
     const containerConstraints = document.getElementById('container-constraints');
+
+    if (coeffInput.value.trim() === '' || constrInput.value.trim() === '') {
+        containerObjective.innerHTML = '';
+        containerConstraints.innerHTML = '';
+        return;
+    }
+
+    let coefficientCount = parseInt(coeffInput.value, 10);
+    let constraintCount = parseInt(constrInput.value, 10);
+
+    if (isNaN(coefficientCount)) {
+        coeffInput.value = '';
+        return;
+    }
+    if (isNaN(constraintCount)) {
+        constrInput.value = '';
+        return;
+    }
+
+    if (coefficientCount > 15) {
+        coefficientCount = 15;
+        coeffInput.value = 15;
+    }
+    if (constraintCount > 15) {
+        constraintCount = 15;
+        constrInput.value = 15;
+    }
+
+    if (coefficientCount < 2 || constraintCount < 1) {
+        containerObjective.innerHTML = '';
+        containerConstraints.innerHTML = '';
+        return;
+    }
 
     containerObjective.innerHTML = '';
     containerConstraints.innerHTML = '';
@@ -45,8 +77,8 @@ function addField() {
 
         htmlStructure += `
                 <select class="p-1 border-b-2 border-zinc-300 bg-white focus:outline-none focus:border-zinc-800 text-md font-semibold mx-1 text-center" name="constraints[${i}].constraintType" required>
-                    <option value="LESS_EQUAL" selected>&#8804;</option>
-                    <option value="GREATER_EQUAL">&#8805;</option>
+                    <option value="LESS_EQUAL" selected>≤</option>
+                    <option value="GREATER_EQUAL">≥</option>
                     <option value="EQUAL">=</option>
                 </select>
 
