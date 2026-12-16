@@ -11,21 +11,20 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Data
 public class TransportationProblem {
-    public static final int MAX_DIMENSION = 12;
 
     @NotNull
     private OptimizationType optimizationType;
 
     @NotNull
-    @Size(min = 2, max = MAX_DIMENSION)
+    @Size(min = 2, max = 12)
     private double[][] costs;
 
     @NotNull
-    @Size(min = 2, max = MAX_DIMENSION)
+    @Size(min = 2, max = 12)
     private double[] origins;
 
     @NotNull
-    @Size(min = 2, max = MAX_DIMENSION)
+    @Size(min = 2, max = 12)
     private double[] destinations;
 
     @AssertTrue(message = "Todas as ofertas e demandas devem ser finitas e maiores que zero.")

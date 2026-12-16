@@ -163,7 +163,7 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
                     tableau.getReducedCosts(),
                     step));
         }
-        throw new TransportationConvergenceException(iterations, tableau.getBalanceInfo());
+        throw new TransportationConvergenceException(iterations, tableau.getBalanceInfo(), buildTableauHeader(problem, tableau));
 
     }
 
@@ -383,11 +383,13 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
 
     private TransportationIteration getIteration(TransportationProblem problem, String title, double[][] allocations,
             boolean[][] isBasic, double[] u, double[] v, double[][] reducedCosts, PivotStep step) {
-        String[][] allocationsString = new String[allocations.length][allocations[0].length];
+        int sign = (problem.getOptimizationType() == OptimizationType.MAXIMIZATION) ? -1 : 1;
+        int rows = allocations.length;
+        int cols = allocations[0].length;
+
         String[] uString = null;
         String[] vString = null;
-        String[][] reducedCostsString = null;
-        String[][] circuitMarkers = null;
+        double[][] signedReducedCosts = null;
 
         double currentCost = 0.0;
         for (int i = 0; i < problem.getCosts().length; i++) {
@@ -398,22 +400,10 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
             }
         }
 
-        for (int i = 0; i < allocationsString.length; i++) {
-            for (int j = 0; j < allocationsString[i].length; j++) {
-                if (isBasic[i][j]) {
-                    allocationsString[i][j] = MathHelper.formatDouble(allocations[i][j]);
-                } else {
-                    allocationsString[i][j] = "";
-                }
-            }
-        }
-
         if (u != null && v != null && reducedCosts != null) {
-            int sign = (problem.getOptimizationType() == OptimizationType.MAXIMIZATION) ? -1 : 1;
-
             uString = new String[u.length];
             vString = new String[v.length];
-            reducedCostsString = new String[reducedCosts.length][reducedCosts[0].length];
+            signedReducedCosts = new double[rows][cols];
 
             for (int i = 0; i < uString.length; i++) {
                 uString[i] = MathHelper.formatDouble(u[i] * sign);
@@ -423,36 +413,75 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
                 vString[i] = MathHelper.formatDouble(v[i] * sign);
             }
 
-            for (int i = 0; i < reducedCosts.length; i++) {
-                for (int j = 0; j < reducedCosts[i].length; j++) {
-                    reducedCostsString[i][j] = isBasic[i][j] ? "" : MathHelper.formatDouble(reducedCosts[i][j] * sign);
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < cols; j++) {
+                    signedReducedCosts[i][j] = reducedCosts[i][j] * sign;
                 }
             }
         }
+
+        String[][] circuitMarkers = new String[rows][cols];
+        for (int i = 0; i < rows; i++) {
+            Arrays.fill(circuitMarkers[i], "");
+        }
+
+        int[] enteringCell = new int[] { -1, -1 };
+        int[] leavingCell = new int[] { -1, -1 };
+
         if (step != null) {
-            circuitMarkers = new String[allocations.length][allocations[0].length];
-            for (int i = 0; i < allocations.length; i++) {
-                Arrays.fill(circuitMarkers[i], "");
+            if (step.getEnteringCell() != null) {
+                enteringCell = step.getEnteringCell();
             }
-            for (CircuitStep cs : step.getCircuit()) {
-                circuitMarkers[cs.row()][cs.col()] = cs.sign() > 0 ? "+θ" : "-θ";
+            if (step.getLeavingCell() != null) {
+                leavingCell = step.getLeavingCell();
+            }
+            if (step.getCircuit() != null) {
+                for (CircuitStep cs : step.getCircuit()) {
+                    circuitMarkers[cs.row()][cs.col()] = cs.sign() > 0 ? "+θ" : "-θ";
+                }
             }
         }
 
-        return new TransportationIteration(title, allocationsString, uString, vString, reducedCostsString,
-                circuitMarkers, MathHelper.formatDouble(currentCost), step);
+        IterationCell[][] grid = new IterationCell[rows][cols];
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                boolean basic = isBasic[i][j];
+                String allocStr = basic ? MathHelper.formatDouble(allocations[i][j]) : "";
+                String reducedStr = (!basic && signedReducedCosts != null)
+                        ? MathHelper.formatDouble(signedReducedCosts[i][j])
+                        : "";
+                boolean entering = (i == enteringCell[0] && j == enteringCell[1]);
+                boolean leaving = (i == leavingCell[0] && j == leavingCell[1]);
+
+                grid[i][j] = new IterationCell(
+                        allocStr,
+                        reducedStr,
+                        circuitMarkers[i][j],
+                        basic,
+                        entering,
+                        leaving);
+            }
+        }
+
+        return new TransportationIteration(
+                title,
+                grid,
+                uString,
+                vString,
+                MathHelper.formatDouble(currentCost),
+                step);
     }
 
-    private TransportationResult getResult(
-            TransportationProblem problem,
-            TransportationTableau tableau,
-            TransportationStatusResult status,
-            List<TransportationIteration> iterations) {
+    private TransportationResult getResult(TransportationProblem problem, TransportationTableau tableau,
+            TransportationStatusResult status, List<TransportationIteration> iterations) {
+        int rows = tableau.getAllocations().length;
+        int cols = tableau.getAllocations()[0].length;
+
         List<TransportationRoute> routes = new ArrayList<>();
         double totalCost = 0.0;
 
-        for (int i = 0; i < tableau.getAllocations().length; i++) {
-            for (int j = 0; j < tableau.getAllocations()[i].length; j++) {
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
                 double qty = tableau.getAllocations()[i][j];
                 if (qty > MathHelper.EPSILON) {
                     boolean isDummy = (i >= problem.getOrigins().length || j >= problem.getDestinations().length);
@@ -468,12 +497,53 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
             }
         }
 
+        TableauHeader header = buildTableauHeader(problem, tableau);
+
         return new TransportationResult(
                 iterations,
                 routes,
                 tableau.getBalanceInfo(),
+                header,
                 status.getTitle(),
                 problem.getOptimizationType().getTitle(),
                 MathHelper.formatDouble(totalCost));
+    }
+
+    private TableauHeader buildTableauHeader(TransportationProblem problem, TransportationTableau tableau) {
+        int totalRows = tableau.getAllocations().length;
+        int totalCols = tableau.getAllocations()[0].length;
+        int origins = problem.getOrigins().length;
+        int destinations = problem.getDestinations().length;
+
+        String[] rowLabels = new String[totalRows];
+        for (int i = 0; i < totalRows; i++) {
+            rowLabels[i] = (i < origins) ? "Origem " + (i + 1) : "Origem Fictícia";
+        }
+
+        String[] colLabels = new String[totalCols];
+        for (int j = 0; j < totalCols; j++) {
+            colLabels[j] = (j < destinations) ? "Destino " + (j + 1) : "Destino Fictício";
+        }
+
+        String[] supplies = new String[totalRows];
+        for (int i = 0; i < totalRows; i++) {
+            supplies[i] = MathHelper.formatDouble(tableau.getSupplies()[i]);
+        }
+
+        String[] demands = new String[totalCols];
+        for (int j = 0; j < totalCols; j++) {
+            demands[j] = MathHelper.formatDouble(tableau.getDemands()[j]);
+        }
+
+        String[][] unitCosts = new String[totalRows][totalCols];
+        for (int i = 0; i < totalRows; i++) {
+            for (int j = 0; j < totalCols; j++) {
+                boolean isDummy = (i >= origins || j >= destinations);
+                double cost = isDummy ? 0.0 : problem.getCosts()[i][j];
+                unitCosts[i][j] = MathHelper.formatDouble(cost);
+            }
+        }
+
+        return new TableauHeader(rowLabels, colLabels, unitCosts, supplies, demands);
     }
 }

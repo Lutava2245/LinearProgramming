@@ -15,6 +15,8 @@ public class TransportationResult {
 
     private BalanceInfo balanceInfo;
 
+    private TableauHeader header;
+
     private String status;
 
     private String optimizationType;

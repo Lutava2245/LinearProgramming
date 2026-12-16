@@ -1,5 +1,6 @@
 package com.lutavafs.linearprogramming.domain.transport.model;
 
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -15,19 +16,14 @@ public class TransportationIteration {
     String title;
 
     @NotNull
-    String[][] allocations;
+    @NotEmpty
+    private IterationCell[][] grid;
 
     @NotNull
     String[] u;
 
     @NotNull
     String[] v;
-
-    @NotNull
-    String[][] reducedCosts;
-
-    @NotNull
-    String[][] circuitMarkers;
 
     @NotNull
     String currentCost;

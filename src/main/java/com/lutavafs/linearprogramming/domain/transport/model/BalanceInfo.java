@@ -4,10 +4,10 @@ import com.lutavafs.linearprogramming.domain.transport.enums.BalanceType;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.Data;
 
-@Getter
 @AllArgsConstructor
+@Data
 public class BalanceInfo {
 
     @NotNull
