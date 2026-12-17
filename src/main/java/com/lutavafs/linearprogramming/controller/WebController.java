@@ -2,8 +2,11 @@ package com.lutavafs.linearprogramming.controller;
 
 import com.lutavafs.linearprogramming.domain.simplex.model.SimplexProblem;
 import com.lutavafs.linearprogramming.domain.simplex.model.SimplexResult;
+import com.lutavafs.linearprogramming.domain.transport.model.TransportationProblem;
+import com.lutavafs.linearprogramming.domain.transport.model.TransportationResult;
 import com.lutavafs.linearprogramming.solver.Solver;
 import com.lutavafs.linearprogramming.solver.impl.SimplexSolver;
+import com.lutavafs.linearprogramming.solver.impl.TransportationSolver;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -23,6 +26,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class WebController {
 
     private final SimplexSolver simplexSolver;
+
+    private final TransportationSolver transportationSolver;
 
     /**
      * Exibe a landing page do projeto.
@@ -69,5 +74,26 @@ public class WebController {
 
         model.addAttribute("simplexResult", result);
         return "simplex-result";
+    }
+
+    @GetMapping("/transport")
+    public String transportation(Model model) {
+        model.addAttribute("transportationProblem", new TransportationProblem());
+        model.addAttribute("transportationResult", null);
+        return "transport";
+    }
+
+    @PostMapping("/transport/calculate")
+    public String transportationCalculate(@Valid @ModelAttribute("transportationProblem") TransportationProblem problem,
+                                          BindingResult bindingResult, Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("errorMessage", "Dados inválidos enviados no formulário. Verifique os campos.");
+            return "transport";
+        }
+
+        TransportationResult result = transportationSolver.calculate(problem);
+
+        model.addAttribute("transportationResult", result);
+        return "transport-result";
     }
 }

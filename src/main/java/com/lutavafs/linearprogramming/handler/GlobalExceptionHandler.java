@@ -2,7 +2,10 @@ package com.lutavafs.linearprogramming.handler;
 
 import com.lutavafs.linearprogramming.domain.simplex.enums.SimplexStatusResult;
 import com.lutavafs.linearprogramming.domain.simplex.model.SimplexResult;
+import com.lutavafs.linearprogramming.domain.transport.enums.TransportationStatusResult;
+import com.lutavafs.linearprogramming.domain.transport.model.TransportationResult;
 import com.lutavafs.linearprogramming.exception.SimplexConvergenceException;
+import com.lutavafs.linearprogramming.exception.TransportationConvergenceException;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -42,5 +45,22 @@ public class GlobalExceptionHandler {
         model.addAttribute("errorMessage", ex.getMessage());
 
         return "simplex-result";
+    }
+
+    @ExceptionHandler(TransportationConvergenceException.class)
+    public String handleTransportationConvergence(TransportationConvergenceException ex, Model model) {
+        TransportationResult errorResult = new TransportationResult(
+                ex.getIterations(),
+                Collections.emptyList(),
+                ex.getBalanceInfo(),
+                ex.getTableauHeader(),
+                TransportationStatusResult.DEGENERATE_CYCLING.getTitle(),
+                "-",
+                "NA");
+
+        model.addAttribute("transportationResult", errorResult);
+        model.addAttribute("errorMessage", ex.getMessage());
+
+        return "transportation-result";
     }
 }
