@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programação Linear - Resultado do Transporte</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-50 text-zinc-900 antialiased min-h-screen flex flex-col">
+<header class="top-0 bg-zinc-900 text-zinc-50 p-8 shadow-lg">
+    <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-3xl md:text-4xl font-extrabold mb-3 tracking-tight">
+            Pesquisa Operacional
+        </h1>
+        <p class="text-md max-w-2xl mx-auto font-light">
+            API para resolução de problemas de otimização matemática focada em Programação Linear e Modelos de Transporte.
+        </p>
+    </div>
+</header>
+
+<main class="flex-1 flex flex-col items-center max-w-6xl w-full mx-auto p-8"
+      th:with="res=${transportationResult}, h=${transportationResult.header}">
+    <div class="w-full">
+        <h2 class="text-2xl font-bold text-center text-zinc-900 mb-8">Resultado do Problema de Transporte</h2>
+
+        <div th:if="${errorMessage}"
+             class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100 border border-red-200"
+             role="alert">
+            <div class="flex items-center gap-2 font-bold text-red-900">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                <span>Não foi possível convergir a solução (limite de iterações)</span>
+            </div>
+            <p class="mt-1 text-xs text-red-700" th:text="${errorMessage}">
+                Erro de convergência
+            </p>
+        </div>
+
+        <section class="flex flex-wrap gap-6 mb-8">
+            <div class="flex-1 min-w-[250px] bg-white p-6 rounded-lg shadow-sm border border-zinc-200 border-l-4 border-l-sky-500 flex flex-col justify-center">
+                <h3 class="text-lg font-semibold text-zinc-700 mb-2">
+                    Status: <b class="text-zinc-900" th:text="${res.status}">Status</b>
+                </h3>
+                <p class="text-sm text-zinc-500 mb-1" th:text="${res.optimizationType}">Tipo de otimização</p>
+                <p class="text-4xl font-bold text-sky-600 m-0" th:text="${res.totalCost}">0</p>
+            </div>
+
+            <div th:if="${res.balanceInfo != null}"
+                 th:with="b=${res.balanceInfo}"
+                 class="flex-[2] min-w-[300px] bg-white p-6 rounded-lg shadow-sm border border-zinc-200">
+                <h3 class="text-lg font-semibold text-zinc-800 mb-4 border-b border-zinc-200 pb-2">Balanceamento</h3>
+
+                <dl class="grid grid-cols-[repeat(auto-fill,minmax(110px,1fr))] gap-3 m-0 p-0">
+                    <div class="bg-zinc-50 p-3 rounded-md text-center border border-zinc-200 shadow-sm">
+                        <dt class="text-xs font-medium text-zinc-500 mb-1">Oferta total</dt>
+                        <dd class="m-0 text-xl font-bold text-zinc-800"
+                            th:text="${b.totalSupply}">0</dd>
+                    </div>
+                    <div class="bg-zinc-50 p-3 rounded-md text-center border border-zinc-200 shadow-sm">
+                        <dt class="text-xs font-medium text-zinc-500 mb-1">Demanda total</dt>
+                        <dd class="m-0 text-xl font-bold text-zinc-800"
+                            th:text="${b.totalDemand}">0</dd>
+                    </div>
+                    <div th:if="${b.type.name() != 'BALANCED'}"
+                         class="bg-amber-50 p-3 rounded-md text-center border border-amber-200 shadow-sm">
+                        <dt class="text-xs font-medium text-amber-700 mb-1" th:text="${b.type.title}">Destino Fictício</dt>
+                        <dd class="m-0 text-xl font-bold text-amber-800"
+                            th:text="${b.dummyAmount}">0</dd>
+                    </div>
+                </dl>
+
+                <p class="mt-4 text-sm text-zinc-600" th:switch="${b.type.name()}">
+                    <span th:case="'BALANCED'">A oferta total é igual à demanda total, então não foi necessário criar origem ou destino fictício.</span>
+                    <span th:case="'DUMMY_DESTINATION'">A oferta excede a demanda. Foi criado um destino fictício (custo 0) para absorver a oferta que não será utilizada.</span>
+                    <span th:case="'DUMMY_ORIGIN'">A demanda excede a oferta. Foi criada uma origem fictícia (custo 0) que representa a demanda que não será atendida.</span>
+                </p>
+            </div>
+        </section>
+
+        <section th:if="${!#lists.isEmpty(res.routes) and h != null}" class="mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-zinc-200">
+                <h3 class="text-lg font-semibold text-zinc-800 mb-4 border-b border-zinc-200 pb-2">Rotas da solução</h3>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[500px] border-collapse text-center">
+                        <thead>
+                        <tr>
+                            <th class="p-3 border border-zinc-300 bg-zinc-800 text-white font-medium">Origem</th>
+                            <th class="p-3 border border-zinc-300 bg-zinc-800 text-white font-medium">Destino</th>
+                            <th class="p-3 border border-zinc-300 bg-zinc-800 text-white font-medium">Quantidade</th>
+                            <th class="p-3 border border-zinc-300 bg-zinc-800 text-white font-medium">Valor unitário</th>
+                            <th class="p-3 border border-zinc-300 bg-zinc-800 text-white font-medium">Subtotal</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="route : ${res.routes}"
+                            th:if="${!route.dummy}"
+                            th:with="qty=${route.quantity}, unit=${route.unitCost}, sub=${route.subtotalCost()}">
+                            <th class="p-3 bg-zinc-100 text-zinc-800 border border-zinc-300 font-bold"
+                                th:text="${h.getRowLabels()[route.originIndex]}">Origem 1</th>
+                            <td class="p-3 border border-zinc-300"
+                                th:text="${h.getColLabels()[route.destinationIndex]}">Destino 1</td>
+                            <td class="p-3 border border-zinc-300 font-semibold"
+                                th:text="${qty % 1 == 0 ? #numbers.formatInteger(qty, 1) : qty}">0</td>
+                            <td class="p-3 border border-zinc-300"
+                                th:text="${unit % 1 == 0 ? #numbers.formatInteger(unit, 1) : unit}">0</td>
+                            <td class="p-3 border border-zinc-300"
+                                th:text="${sub % 1 == 0 ? #numbers.formatInteger(sub, 1) : sub}">0</td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr class="bg-zinc-100">
+                            <th class="p-3 border border-zinc-300 text-zinc-800" colspan="4">Total</th>
+                            <td class="p-3 border border-zinc-300 font-bold text-zinc-900" th:text="${res.totalCost}">0</td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Rotas que envolvem a origem ou o destino fictício -->
+                <div th:if="${res.balanceInfo != null and res.balanceInfo.type.name() != 'BALANCED' and !res.routes.?[dummy].isEmpty()}"
+                     class="mt-6">
+                    <h4 class="text-md font-semibold text-zinc-800 mb-1">Ajustes do balanceamento</h4>
+                    <p class="text-sm text-zinc-500 mb-3">Estas quantidades não são enviadas de fato e não entram no valor total.</p>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[400px] border-collapse text-center">
+                            <thead>
+                            <tr>
+                                <th class="p-3 border border-zinc-300 bg-amber-100 text-amber-900 font-medium">Onde</th>
+                                <th class="p-3 border border-zinc-300 bg-amber-100 text-amber-900 font-medium">Situação</th>
+                                <th class="p-3 border border-zinc-300 bg-amber-100 text-amber-900 font-medium">Quantidade</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="route : ${res.routes}"
+                                th:if="${route.dummy}"
+                                th:with="qty=${route.quantity}">
+                                <th class="p-3 bg-amber-50 text-zinc-800 border border-zinc-300 font-bold">
+                                    <span th:if="${res.balanceInfo.type.name() == 'DUMMY_DESTINATION'}"
+                                          th:text="${h.getRowLabels()[route.originIndex]}">Origem 1</span>
+                                    <span th:if="${res.balanceInfo.type.name() == 'DUMMY_ORIGIN'}"
+                                          th:text="${h.getColLabels()[route.destinationIndex]}">Destino 1</span>
+                                </th>
+                                <td class="p-3 border border-zinc-300">
+                                    <span th:if="${res.balanceInfo.type.name() == 'DUMMY_DESTINATION'}">Oferta não utilizada</span>
+                                    <span th:if="${res.balanceInfo.type.name() == 'DUMMY_ORIGIN'}">Demanda não atendida</span>
+                                </td>
+                                <td class="p-3 border border-zinc-300 font-semibold"
+                                    th:text="${qty % 1 == 0 ? #numbers.formatInteger(qty, 1) : qty}">0</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-zinc-200 my-8">
+
+        <p th:if="${h == null and !#lists.isEmpty(res.iterations)}"
+           class="text-sm text-zinc-500 text-center">
+            As iterações não puderam ser exibidas porque o cabeçalho do problema não está disponível.
+        </p>
+
+        <!-- Passo a passo -->
+        <section th:if="${h != null and !#lists.isEmpty(res.iterations)}"
+                 th:with="total=${#lists.size(res.iterations)}"
+                 class="space-y-4">
+
+            <h3 class="text-xl font-bold text-zinc-900">Passo a passo</h3>
+
+            <p th:if="${errorMessage != null and total > 20}" class="text-sm text-zinc-500">
+                O algoritmo executou <b th:text="${total}">1000</b> iterações. Para manter a página leve,
+                são exibidas as 5 primeiras e as 15 últimas.
+            </p>
+
+            <div class="bg-white p-4 rounded-lg shadow-sm border border-zinc-200 text-sm text-zinc-700">
+                <p class="font-semibold text-zinc-800 mb-2">Como ler as tabelas</p>
+                <ul class="grid gap-x-6 gap-y-1 md:grid-cols-2 list-none m-0 p-0">
+                    <li>Número pequeno no canto superior direito: valor unitário da rota.</li>
+                    <li>Número em destaque: quantidade transportada (célula básica).</li>
+                    <li>Δ: custo reduzido das células não básicas.
+                        Na minimização entra a célula de menor Δ (negativo); na maximização, a de maior Δ (positivo).</li>
+                    <li>u e v: potenciais calculados a partir das células básicas (u + v = valor unitário).</li>
+                    <li><span class="inline-block w-3 h-3 rounded-sm bg-emerald-200 border border-emerald-500 align-middle"></span>
+                        célula que entra na base.</li>
+                    <li><span class="inline-block w-3 h-3 rounded-sm bg-rose-200 border border-rose-500 align-middle"></span>
+                        célula que sai da base.</li>
+                    <li><span class="inline-block w-3 h-3 rounded-sm bg-amber-100 border border-amber-300 align-middle"></span>
+                        demais células do circuito, marcadas com +θ ou -θ.</li>
+                    <li><span class="italic text-zinc-400">0</span> em itálico: célula básica degenerada (alocação zero).</li>
+                </ul>
+            </div>
+
+            <details th:each="iteration, iterStat : ${res.iterations}"
+                     th:if="${errorMessage == null or iterStat.index < 5 or iterStat.index >= total - 15}"
+                     th:attr="open=${iterStat.first or iterStat.last ? 'open' : null}"
+                     class="group bg-white rounded-lg shadow-sm border border-zinc-200 overflow-hidden">
+
+                <summary class="bg-zinc-100/80 px-6 py-4 text-lg font-semibold text-zinc-800 cursor-pointer flex justify-between items-center gap-4 hover:bg-zinc-200/80 transition-colors list-none [&::-webkit-details-marker]:hidden">
+                    <span>
+                        <span th:text="${iterStat.count}">1</span>.
+                        <span th:text="${iteration.title}">Título da Iteração</span>
+                    </span>
+                    <span class="flex items-center gap-4">
+                        <span class="text-sm font-normal text-zinc-500">
+                            Valor atual: <b class="text-zinc-800" th:text="${iteration.currentCost}">0</b>
+                        </span>
+                        <svg class="w-5 h-5 text-zinc-500 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </span>
+                </summary>
+
+                <div class="p-6 overflow-x-auto">
+
+                    <p th:if="${iterStat.first}" class="text-sm text-zinc-600 mb-4">
+                        Solução inicial obtida pelo método do canto noroeste. Ainda não há potenciais (u, v) nem custos reduzidos (Δ).
+                    </p>
+
+                    <table class="w-full min-w-[600px] border-collapse text-center">
+                        <thead>
+                        <tr>
+                            <th class="p-3 border border-zinc-300 bg-zinc-800 text-white font-medium">-</th>
+                            <th th:each="label : ${h.getColLabels()}"
+                                th:text="${label}"
+                                class="p-3 border border-zinc-300 font-medium bg-zinc-800 text-white">
+                                Destino
+                            </th>
+                            <th class="p-3 border border-zinc-300 font-medium bg-zinc-700 text-white">Oferta</th>
+                            <th th:if="${iteration.u != null}"
+                                class="p-3 border border-zinc-300 font-medium bg-sky-700 text-white">u</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr th:each="row, r : ${iteration.grid}">
+                            <th class="p-3 border border-zinc-300 font-medium bg-zinc-800 text-white"
+                                th:text="${h.getRowLabels()[r.index]}">
+                                Origem
+                            </th>
+
+                            <td th:each="cell, c : ${row}"
+                                class="relative p-0 border border-zinc-300 transition-colors"
+                                th:classappend="${cell.entering() ? 'bg-emerald-100 ring-2 ring-inset ring-emerald-500' : (cell.leaving() ? 'bg-rose-100 ring-2 ring-inset ring-rose-500' : (!#strings.isEmpty(cell.circuitMarker()) ? 'bg-amber-100' : ''))}">
+                                <div class="relative h-16 min-w-[5rem] flex items-center justify-center">
+                                    <span class="absolute top-1 right-1.5 text-[10px] text-zinc-400"
+                                          th:text="${h.getUnitCosts()[r.index][c.index]}">0</span>
+
+                                    <span th:if="${cell.basic()}"
+                                          class="text-lg font-bold"
+                                          th:classappend="${cell.allocation() == '0'} ? 'italic text-zinc-400' : 'text-zinc-900'"
+                                          th:title="${cell.allocation() == '0'} ? 'Célula básica degenerada (alocação 0)' : null"
+                                          th:text="${cell.allocation()}">0</span>
+
+                                    <span th:if="${!cell.basic() and !#strings.isEmpty(cell.reducedCost())}"
+                                          class="absolute bottom-1 right-1.5 text-xs text-zinc-500"
+                                          th:title="'Custo reduzido (Δ)'">
+                                        Δ <span th:text="${cell.reducedCost()}">0</span>
+                                    </span>
+
+                                    <span th:if="${!#strings.isEmpty(cell.circuitMarker())}"
+                                          class="absolute bottom-1 left-1.5 text-xs font-bold"
+                                          th:classappend="${cell.circuitMarker().startsWith('+')} ? 'text-emerald-700' : 'text-rose-700'"
+                                          th:text="${cell.circuitMarker()}">+θ</span>
+                                </div>
+                            </td>
+
+                            <td class="p-3 border border-zinc-300 bg-zinc-100 font-semibold"
+                                th:text="${h.getSupplies()[r.index]}">0</td>
+                            <td th:if="${iteration.u != null}"
+                                class="p-3 border border-zinc-300 bg-sky-50 font-semibold text-sky-800"
+                                th:text="${iteration.u[r.index]}">0</td>
+                        </tr>
+                        </tbody>
+
+                        <tfoot>
+                        <tr class="bg-zinc-100">
+                            <th class="p-3 border border-zinc-300 font-medium bg-zinc-700 text-white">Demanda</th>
+                            <td th:each="demand : ${h.getDemands()}"
+                                class="p-3 border border-zinc-300 font-semibold"
+                                th:text="${demand}">0</td>
+                            <td class="p-3 border border-zinc-300"></td>
+                            <td th:if="${iteration.u != null}" class="p-3 bg-sky-50 border border-zinc-300"></td>
+                        </tr>
+                        <tr th:if="${iteration.v != null}" class="bg-sky-50">
+                            <th class="p-3 border border-zinc-300 font-medium bg-sky-700 text-white">v</th>
+                            <td th:each="value : ${iteration.v}"
+                                class="p-3 border border-zinc-300 font-semibold text-sky-800"
+                                th:text="${value}">0</td>
+                            <td class="p-3 border border-zinc-300"></td>
+                            <td th:if="${iteration.u != null}" class="p-3 border border-zinc-300"></td>
+                        </tr>
+                        </tfoot>
+                    </table>
+
+                    <!-- Pivô: célula que entra, célula que sai, θ e circuito -->
+                    <div th:if="${iteration.pivotStep != null}"
+                         th:with="step=${iteration.pivotStep}"
+                         class="mt-4 text-sm max-w-md">
+                        <div class="flex justify-between gap-4">
+                            <p class="text-zinc-700">Célula que entra:</p>
+                            <b class="text-zinc-900"
+                               th:text="|${h.getRowLabels()[step.enteringCell[0]]} → ${h.getColLabels()[step.enteringCell[1]]}|">Origem 1 → Destino 1</b>
+                        </div>
+                        <div th:if="${step.leavingCell != null}" class="flex justify-between gap-4">
+                            <p class="text-zinc-700">Célula que sai:</p>
+                            <b class="text-zinc-900"
+                               th:text="|${h.getRowLabels()[step.leavingCell[0]]} → ${h.getColLabels()[step.leavingCell[1]]}|">Origem 1 → Destino 1</b>
+                        </div>
+                        <div class="flex justify-between gap-4">
+                            <p class="text-zinc-700">θ:</p>
+                            <b class="text-zinc-900" th:text="${step.theta}">0</b>
+                        </div>
+
+                        <p class="mt-3 text-zinc-700">Circuito de compensação (linha, coluna):</p>
+                        <ol class="flex flex-wrap items-center gap-2 mt-2 list-none m-0 p-0">
+                            <li th:each="circuitStep : ${step.circuit}"
+                                class="px-2 py-1 rounded-md text-xs font-medium border"
+                                th:classappend="${circuitStep.sign() > 0} ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-800 border-rose-200'"
+                                th:text="${circuitStep.formatted()}">(1, 1) [+θ]</li>
+                        </ol>
+                    </div>
+
+                    <p th:if="${iterStat.last and errorMessage == null}" class="mt-4 text-sm text-zinc-600">
+                        Nenhuma célula não básica pode melhorar o valor total: esta é a solução ótima.
+                    </p>
+                </div>
+            </details>
+        </section>
+
+        <div class="mt-10 flex justify-center">
+            <a th:href="@{/transport}" class="inline-flex items-center px-6 py-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-50 font-semibold rounded-lg shadow transition-colors duration-200">
+                Calcular Novamente
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer class="bottom-0 bg-zinc-900 text-xs text-zinc-500 text-center p-6 mt-12 w-full mt-auto">
+    &copy; 2026 • Programação Linear - Todos os direitos reservados.
+</footer>
+</body>
+</html>
