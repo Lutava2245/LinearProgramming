@@ -1,33 +1,59 @@
 package com.lutavafs.linearprogramming.domain.transport.model;
 
+import com.lutavafs.linearprogramming.solver.impl.TransportationSolver;
+
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
 /**
- * TransportationIteration
+ * Representa uma iteração do tableau durante o método de transporte.
+ * 
+ * @see TransportationSolver
+ * @see TransportationTableau
  */
 @AllArgsConstructor
 @Data
 public class TransportationIteration {
 
+    /**
+     * Título da iteração. Pode ser {@code Canto Noroeste}, {@code Iteração N} ou
+     * {@code Final}.
+     */
     @NotNull
     String title;
 
+    /**
+     * Matriz de células da iteração, onde cada célula contém informações sobre a
+     * iteração atual.
+     */
     @NotNull
     @NotEmpty
     private IterationCell[][] grid;
 
+    /**
+     * Vetor de valores u para a iteração atual.
+     */
     @NotNull
     String[] u;
 
+    /**
+     * Vetor de valores v para a iteração atual.
+     */
     @NotNull
     String[] v;
 
+    /**
+     * Valor do custo total da solução na iteração.
+     */
     @NotNull
     String currentCost;
 
+    /**
+     * Passo de pivô associado à iteração, contendo informações sobre as células que
+     * entraram e saíram da base, o valor de theta e os passos do circuito.
+     */
     @NotNull
     PivotStep pivotStep;
 

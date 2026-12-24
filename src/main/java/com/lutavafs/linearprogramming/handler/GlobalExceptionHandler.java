@@ -29,8 +29,7 @@ public class GlobalExceptionHandler {
      * @param ex    exceção do tipo {@code SimplexConvergenceException} lançada.
      * @param model interface que contem atributos para renderizar a página.
      * @return o template HTML do resultado do simplex contendo o
-     *         {@link SimplexResult}
-     *         vazio com o status.
+     *         {@link SimplexResult} vazio com o status.
      */
     @ExceptionHandler(SimplexConvergenceException.class)
     public String handleSimplexConvergence(SimplexConvergenceException ex, Model model) {
@@ -47,6 +46,16 @@ public class GlobalExceptionHandler {
         return "simplex-result";
     }
 
+    /**
+     * Trata exceções do tipo {@code TransportationConvergenceException}, retornando
+     * um {@link TransportationResult} vazio com o status {@code DEGENERATE_CYCLING}.
+     * 
+     * @param ex    exceção do tipo {@code TransportationConvergenceException}
+     *              lançada.
+     * @param model interface que contem atributos para renderizar a página.
+     * @return o template HTML do resultado do transporte contendo o
+     *         {@link TransportationResult} vazio com o status.
+     */
     @ExceptionHandler(TransportationConvergenceException.class)
     public String handleTransportationConvergence(TransportationConvergenceException ex, Model model) {
         TransportationResult errorResult = new TransportationResult(

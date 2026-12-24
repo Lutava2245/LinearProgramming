@@ -8,25 +8,54 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * Representa um problema de programação linear do tipo transporte.
+ * <p>
+ * Um problema de transporte é uma situação onde o objetivo é determinar a
+ * quantidade de produtos a serem transportados de várias origens
+ * {@code origins} para vários destinos {@code destinations}, minimizando ou
+ * maximizando o custo total de transporte, enquanto satisfaz as restrições de
+ * oferta e demanda.
+ * 
+ * @see OptimizationType
+ */
 @NoArgsConstructor
 @Data
 public class TransportationProblem {
 
+    /**
+     * Tipo de otimização do problema.
+     */
     @NotNull
     private OptimizationType optimizationType;
 
+    /**
+     * Matriz de custos do problema.
+     */
     @NotNull
     @Size(min = 2, max = 12)
     private double[][] costs;
 
+    /**
+     * Vetor de ofertas das origens.
+     */
     @NotNull
     @Size(min = 2, max = 12)
     private double[] origins;
 
+    /**
+     * Vetor de demandas dos destinos.
+     */
     @NotNull
     @Size(min = 2, max = 12)
     private double[] destinations;
 
+    /**
+     * Valida se todas as ofertas e demandas são finitas e maiores que zero.
+     * 
+     * @return {@code true} se todas as ofertas e demandas forem válidas,
+     *         {@code false} caso contrário.
+     */
     @AssertTrue(message = "Todas as ofertas e demandas devem ser finitas e maiores que zero.")
     public boolean isSuppliesAndDemandsValid() {
         if (origins == null || destinations == null)
@@ -42,6 +71,13 @@ public class TransportationProblem {
         return true;
     }
 
+    /**
+     * Valida se a matriz de custos tem dimensões consistentes com os vetores de
+     * origens e destinos, e se todos os custos são números finitos.
+     * 
+     * @return {@code true} se a matriz de custos for válida, {@code false} caso
+     *         contrário.
+     */
     @AssertTrue(message = "A matriz de custos deve ter dimensões consistentes e apenas números finitos.")
     public boolean isCostsMatrixValid() {
         if (origins == null || destinations == null || costs == null)

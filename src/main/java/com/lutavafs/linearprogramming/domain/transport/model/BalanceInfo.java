@@ -6,19 +6,34 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
+/**
+ * Representa as informações de balanceamento em um problema de transporte.
+ */
 @AllArgsConstructor
 @Data
 public class BalanceInfo {
 
+    /**
+     * Tipo de balanceamento do problema de transporte.
+     */
     @NotNull
     private BalanceType type;
 
+    /**
+     * Quantidade total de oferta no problema de transporte.
+     */
     @NotNull
     private String totalSupply;
 
+    /**
+     * Quantidade total de demanda no problema de transporte.
+     */
     @NotNull
     private String totalDemand;
 
+    /**
+     * Quantidade fictícia adicionada para balancear o problema de transporte.
+     */
     @NotNull
     private String dummyAmount;
 
