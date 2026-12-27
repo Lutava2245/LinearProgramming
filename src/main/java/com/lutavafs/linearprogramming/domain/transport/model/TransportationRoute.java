@@ -10,8 +10,8 @@ import lombok.Data;
  * Uma rota de transporte é definida por um índice de origem
  * {@code originIndex}, um índice de destino {@code destinationIndex}, a
  * quantidade de unidades transportadas {@code quantity}, o custo unitário
- * associado à rota {@code unitCost} e um indicador de se a rota é fictícia
- * {@code isDummy}.
+ * associado à rota {@code unitCost} e indica se a rota envolve origem ou
+ * destino fictício {@code isDummy}.
  * </p>
  */
 @AllArgsConstructor

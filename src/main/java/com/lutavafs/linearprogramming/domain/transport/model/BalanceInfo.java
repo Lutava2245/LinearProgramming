@@ -8,6 +8,11 @@ import lombok.Data;
 
 /**
  * Representa as informações de balanceamento em um problema de transporte.
+ * <p>
+ * Quando balanceado, {@code dummyAmount = 0}, e {@code totalSupply = totalDemand}.
+ * Quando desbalanceado, tanto a oferta fictícia quanto a demanda fictícia não
+ * possuem custo/lucro real.
+ * </p>
  */
 @AllArgsConstructor
 @Data

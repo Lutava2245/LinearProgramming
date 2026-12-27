@@ -1,28 +1,29 @@
 package com.lutavafs.linearprogramming.domain.transport.enums;
 
+import com.lutavafs.linearprogramming.domain.transport.model.TransportationResult;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
  * Representa os resultados possíveis de uma solução de transporte atribuídos a
- * {@link TransportationStatusResult}.
- * <p>
- * Os resultados possíveis são:
- * <ul>
- * <li>{@link #OPTIMAL}: Quando a solução é única e ótima.</li>
- * <li>{@link #MULTIPLE_OPTIMAL}: Quando há várias soluções ótimas
- * possíveis.</li>
- * <li>{@link #DEGENERATE_CYCLING}: Quando o cálculo entra em loop e não
- * encontra uma solução.</li>
- * </ul>
- * </p>
+ * {@link TransportationResult}.
  */
 @Getter
 @AllArgsConstructor
 public enum TransportationStatusResult {
+    /**
+     * Problema com solução única e ótima.
+     */
     OPTIMAL("Solução ótima"),
+    /**
+     * Problema com várias soluções ótimas possíveis.
+     */
     MULTIPLE_OPTIMAL("Múltiplas Soluções"),
+    /**
+     * Problema que atingiu o limite de iterações e não encontra uma solução,
+     * sugerindo ciclagem de degeneração.
+     */
     DEGENERATE_CYCLING("Degeneração");
 
-    final String title;
+    private final String title;
 }

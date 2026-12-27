@@ -9,14 +9,16 @@ import lombok.Getter;
 import java.util.List;
 
 /**
- * Exceção para erros de loop no problema de transporte em casos de degeneração.
+ * Exceção para problemas onde o limite de iterações foi atingido, possivelmente por
+ * ciclagem.
  *
  * @see TransportationStatusResult#DEGENERATE_CYCLING
  */
 @Getter
 public class TransportationConvergenceException extends RuntimeException {
     /**
-     * Iterações do Tableau feitas durante o processo do problema de transporte antes da exceção ser lançada.
+     * Iterações do Tableau feitas durante o processo do problema de transporte antes
+     * da exceção ser lançada.
      */
     private final List<TransportationIteration> iterations;
 
@@ -28,18 +30,20 @@ public class TransportationConvergenceException extends RuntimeException {
     /**
      * Cabeçalho do Tableau usado no problema de transporte.
      */
-    private final TableauHeader tableauHeader;
+    private final TableauHeader header;
 
     /**
      * Construtor da exceção de convergência do problema de transporte.
      *
-     * @param iterations Iterações do Tableau feitas durante o processo do problema de transporte antes da exceção ser lançada.
+     * @param iterations iterações do Tableau feitas durante o processo do problema de transporte antes da exceção ser lançada.
+     * @param balanceInfo informação de balanceamento do problema de transporte antes da exceção ser lançada.
+     * @param header cabeçalho do Tableau do problema de transporte.
      */
-    public TransportationConvergenceException(List<TransportationIteration> iterations, BalanceInfo balanceInfo, TableauHeader tableauHeader) {
+    public TransportationConvergenceException(List<TransportationIteration> iterations, BalanceInfo balanceInfo, TableauHeader header) {
         super("O algoritmo atingiu o limite de iterações sem convergir");
         this.iterations = iterations;
         this.balanceInfo = balanceInfo;
-        this.tableauHeader = tableauHeader;
+        this.header = header;
     }
 
 }

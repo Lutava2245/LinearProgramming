@@ -2,6 +2,7 @@ package com.lutavafs.linearprogramming.domain.transport.model;
 
 import java.util.List;
 
+import com.lutavafs.linearprogramming.solver.impl.TransportationSolver;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 

@@ -10,7 +10,10 @@ import lombok.Data;
  * Representa um passo de pivô em uma iteração do método de transporte.
  * <p>
  * Um passo de pivô consiste em identificar as células que entraram e saíram da
- * base, o valor de theta e uma lista de passos do circuito.
+ * base, o valor de theta (θ) e uma lista de passos do circuito.
+ * <p>
+ * Este passo representa um snapshot do estado do processo antes da pivotagem,
+ * ou seja, a troca das células de alocação.
  * </p>
  */
 @AllArgsConstructor

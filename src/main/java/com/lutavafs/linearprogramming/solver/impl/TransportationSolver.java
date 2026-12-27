@@ -27,7 +27,7 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
      * pode entrar em um loop infinito ou demorar muito para convergir para
      * uma solução ótima. Entretanto, é importante notar que atingir o limite
      * não garante que o problema seja degenerado. Em casos raros, o algoritmo
-     * pode atingir o limite de iterações caso a solução ótima estiver longe do
+     * pode atingir o limite de iterações caso a solução ótima esteja longe do
      * ponto inicial ou se houver muitas variáveis e restrições.
      * </p>
      */
@@ -45,6 +45,9 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
      * @param problem problema de transporte a ser resolvido.
      * @return o resultado do problema de transporte, encapsulado em um
      *         {@link TransportationResult}.
+     * @throws TransportationConvergenceException caso o problema atinja o limite
+     *                                            de iterações, sendo um possível
+     *                                            ciclo degenerado.
      */
     @Override
     public TransportationResult calculate(TransportationProblem problem) {
@@ -83,6 +86,7 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
      * </ol>
      * 
      * @param problem o problema de transporte para o qual o tableau será criado.
+     * @return o tableau inicial criado
      */
     protected TransportationTableau createTableau(TransportationProblem problem) {
         int origins = problem.getOrigins().length;
@@ -140,9 +144,16 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
      * <p>
      * O método do canto noroeste é uma técnica para encontrar uma solução inicial
      * viável para o problema de transporte. Ele começa na célula do canto noroeste
-     * da matriz de custos e aloca o máximo possível de oferta e demanda, movendo-se
+     * da matriz de alocações e aloca o máximo possível de oferta e demanda,
+     * movendo-se
      * para a direita ou para baixo na matriz até que todas as ofertas e demandas
      * sejam atendidas.
+     * <p>
+     * Caso aconteça de haver um empate onde a oferta e a demanda se esgotam juntas,
+     * é avançada 1 célula, sendo definida como básica e com alocação 0. Isso
+     * garante
+     * que haja {@code m+n−1} básicas.
+     * </p>
      * 
      * @param tableau o tableau de transporte que será inicializado com as alocações
      *                do método do canto noroeste.
@@ -165,8 +176,8 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
             supplies[i] -= quantity;
             demands[j] -= quantity;
 
-            boolean supplyExhausted = supplies[i] <= MathHelper.EPSILON;
-            boolean demandExhausted = demands[j] <= MathHelper.EPSILON;
+            boolean supplyExhausted = supplies[i] < MathHelper.EPSILON;
+            boolean demandExhausted = demands[j] < MathHelper.EPSILON;
 
             if (supplyExhausted && demandExhausted) {
                 if (j + 1 < demands.length) {
@@ -184,7 +195,7 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
 
     /**
      * Itera através do tableau de transporte, utilizando o MODI até que uma solução
-     * ótima seja encontrada ou o número máximo de iterações seja atingido.
+     * ótima seja encontrada ou até que o número máximo de iterações seja atingido.
      * 
      * @param problem    o problema de transporte a ser resolvido.
      * @param tableau    o tableau de transporte que será iterado.
@@ -192,6 +203,9 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
      *                   resolução.
      * @return o status do resultado do transporte, indicando se a solução é ótima
      *         ou se existem múltiplas soluções ótimas.
+     * @throws TransportationConvergenceException caso o problema atinja o limite
+     *                                            de iterações, sendo um possível
+     *                                            ciclo degenerado.
      */
     protected TransportationStatusResult iterate(TransportationProblem problem, TransportationTableau tableau,
             List<TransportationIteration> iterations) {
@@ -243,9 +257,10 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
      * nas células básicas do tableau.
      * <p>
      * O método verifica se existem células não básicas com custos reduzidos
-     * próximos de zero. Se tais células forem encontradas, isso indica que existem
-     * múltiplas soluções ótimas para o problema de transporte. Caso contrário, o
-     * resultado é considerado ótimo.
+     * próximos de zero. Se tais células não forem encontradas, o resultado é
+     * considerado ótimo. Caso contrário, isso indica que há ao menos uma célula não
+     * básica com custo reduzido zero e que o problema possui mútiplas soluções
+     * ótimas. Em soluções degeneradas, isso pode não corresponder a outra solução.
      * </p>
      * 
      * @param tableau o tableau de transporte que contém os custos reduzidos e as
@@ -256,7 +271,7 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
     private static @NonNull TransportationStatusResult getStatusResult(TransportationTableau tableau) {
         for (int i = 0; i < tableau.getReducedCosts().length; i++) {
             for (int j = 0; j < tableau.getReducedCosts()[i].length; j++) {
-                if (!tableau.getIsBasic()[i][j] && Math.abs(tableau.getReducedCosts()[i][j]) <= MathHelper.EPSILON) {
+                if (!tableau.getIsBasic()[i][j] && Math.abs(tableau.getReducedCosts()[i][j]) < MathHelper.EPSILON) {
                     return TransportationStatusResult.MULTIPLE_OPTIMAL;
                 }
             }
@@ -265,8 +280,8 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
     }
 
     /**
-     * Representa um nó no grafo de transporte, que pode ser uma origem ou um
-     * destino.
+     * Representa um nó no grafo bipartido de transporte, que pode ser uma origem ou
+     * um destino.
      * 
      * @param isOrigin indica se o nó é uma origem (true) ou um destino (false).
      * @param index    o índice do nó na matriz de custos.
@@ -282,10 +297,22 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
      * v associados às origens e destinos no tableau de transporte. Esses potenciais
      * são essenciais para calcular os custos reduzidos e identificar células
      * candidatas para entrar na base.
+     * <p>
+     * A base é um grafo bipartido: origens e destinos são nós {@link Node}, cada
+     * célula básica
+     * é uma aresta, e as células não básicas são arestas ausentes. O método de
+     * busca em largura (BFS) é usado para encontrar o caminho entre a linha e a
+     * coluna da célula de entrada, construindo o circuito fechado.
+     * <p>
+     * Cada aresta do grafo bipartido vale {@code u + v = custo}, e para iniciar as
+     * equações, se define {@code u[0] = 0}. Se algum nó não for alcançado, a base
+     * não é uma árvore conectada e a exceção é lançada.
      * </p>
      * 
      * @param tableau o tableau de transporte para o qual os potenciais u e v serão
      *                calculados.
+     * @throws IllegalStateException caso nem todas as origens e todos os destinos
+     *                               estejam conectados.
      */
     protected void modifiedDistribution(TransportationTableau tableau) {
         double[][] costs = tableau.getCosts();
@@ -345,10 +372,11 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
      * potenciais u e v.
      * <p>
      * Os custos reduzidos são calculados para cada célula não básica no tableau de
-     * transporte. O custo reduzido é dado pela fórmula:
+     * transporte. Enviar uma unidade por essa rota melhora o objetivo. O custo
+     * reduzido é dado pela fórmula:
      * 
      * <pre>
-     *     custo reduzido = custo original - u[i] - v[j]
+     *     custo reduzido = custo da célula no tableau - u[i] - v[j]
      * </pre>
      * 
      * onde u[i] é o potencial associado à origem i e v[j] é o potencial associado
@@ -379,7 +407,7 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
     }
 
     /**
-     * Encontra a célula de entrada no tableau de transporte, que é a célula não
+     * Encontra a célula de entrada no tableau de transporte, a célula não
      * básica com o menor custo reduzido.
      * <p>
      * A célula de entrada é determinada percorrendo todas as células não básicas no
@@ -410,19 +438,19 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
     }
 
     /**
-     * Encontra um circuito fechado no tableau de transporte, começando a partir de
-     * uma célula de entrada especificada.
+     * Encontra um circuito fechado no tableau de transporte a partir de uma célula
+     * de entrada especificada.
      * <p>
-     * O circuito é construído alternando entre células de origem e destino,
-     * seguindo as células básicas no tableau. O método utiliza uma busca em largura
-     * para explorar todas as possíveis conexões e encontrar um caminho que retorna
-     * à célula de entrada, formando um circuito fechado.
+     * O circuito é construído percorrendo um grafo bipartido (linhas e colunas são
+     * nós, células básicas são arestas) para achar o único caminho, pela árvore da
+     * base, entre a linha e a coluna da célula de entrada.
      * 
      * @param isBasic  uma matriz booleana indicando quais células são básicas no
      *                 tableau.
      * @param enterRow o índice da linha da célula de entrada.
      * @param enterCol o índice da coluna da célula de entrada.
      * @return uma lista de passos que formam o circuito fechado.
+     * @throws IllegalStateException caso o circuito não possa ser fechado.
      */
     protected List<CircuitStep> findCircuit(boolean[][] isBasic, int enterRow, int enterCol) {
         int m = isBasic.length;
@@ -501,19 +529,22 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
      * Aplica o circuito encontrado no tableau de transporte, ajustando as alocações
      * e atualizando as células básicas.
      * <p>
-     * O método percorre o circuito, determinando o valor de θ (theta) como
+     * O método percorre o circuito, determinando o valor de theta (θ) como
      * o mínimo das alocações nas células com sinal negativo. Em seguida, ajusta
-     * as alocações ao longo do circuito, adicionando ou subtraindo θ conforme
+     * as alocações ao longo do circuito, adicionando ou subtraindo theta conforme
      * indicado pelos sinais dos passos do circuito. A célula de entrada é marcada
      * como básica, e a célula de saída (se houver) é marcada como não básica.
-     * </p>
+     * <p>
+     * {@code leavingCell} nunca é {@code null} porque pelo menos uma deve zerar e
+     * sair. Em empates, só uma célula sai e as demais ficam básicas com valor
+     * {@code 0}.
      * 
      * @param tableau      o tableau de transporte no qual o circuito será aplicado.
      * @param circuit      uma lista de passos que formam o circuito fechado.
      * @param enteringCell um array contendo as coordenadas da célula de entrada
      *                     [linha, coluna].
      * @return um objeto PivotStep contendo informações sobre a célula de entrada, a
-     *         célula de saída e o valor de θ aplicado.
+     *         célula de saída e o valor de theta aplicado.
      */
     protected PivotStep applyCircuit(TransportationTableau tableau, List<CircuitStep> circuit, int[] enteringCell) {
         double[][] allocations = tableau.getAllocations();
@@ -535,7 +566,7 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
 
         int[] leavingCell = null;
         for (CircuitStep step : circuit) {
-            if (step.sign() == -1 && allocations[step.row()][step.col()] <= MathHelper.EPSILON) {
+            if (step.sign() == -1 && allocations[step.row()][step.col()] < MathHelper.EPSILON) {
                 allocations[step.row()][step.col()] = 0.0;
                 if (leavingCell == null
                         || step.row() < leavingCell[0]
@@ -559,6 +590,17 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
      * O método coleta informações sobre as alocações, células básicas, potenciais u
      * e v, custos reduzidos e o passo de pivô atual, formatando-os para
      * apresentação.
+     * <p>
+     * A iteração representa um snapshot do estado antes da pivotagem, então as
+     * variáveis alocadas representam o estado logo antes da troca. Quando o
+     * problema
+     * é de maximização, os valores de {@code u}, {@code v} e os custos reduzidos
+     * possuem sinal trocado.
+     * <p>
+     * Nas iterações de canto noroeste, os potenciais {@code u} e {@code v} são
+     * definidos
+     * como {@code null}, assim como o {@link PivotStep} quando a iteração é a
+     * final.
      * </p>
      * 
      * @param problem      o problema de transporte para o qual a iteração está
@@ -735,7 +777,6 @@ public class TransportationSolver implements Solver<TransportationProblem, Trans
      * @return uma instância de {@link TableauHeader} representando o cabeçalho do
      *         tableau.
      */
-
     private TableauHeader buildTableauHeader(TransportationProblem problem, TransportationTableau tableau) {
         int totalRows = tableau.getAllocations().length;
         int totalCols = tableau.getAllocations()[0].length;

@@ -4,20 +4,20 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 
 /**
- * Representa o cabeçalho da tabela de transporte, incluindo rótulos de linhas e
- * colunas, custos unitários, suprimentos e demandas.
+ * Representa o cabeçalho de {@link TransportationTableau}, incluindo rótulos de linhas e
+ * colunas, custos unitários, ofertas e demandas.
  */
 @AllArgsConstructor
 @Data
 public class TableauHeader {
 
     /**
-     * Rótulos das linhas da tabela de transporte, representando as origens.
+     * Rótulos das linhas do tableau, representando as origens.
      */
     private String[] rowLabels;
 
     /**
-     * Rótulos das colunas da tabela de transporte, representando os destinos.
+     * Rótulos das colunas do tableau, representando os destinos.
      */
     private String[] colLabels;
 
@@ -28,7 +28,7 @@ public class TableauHeader {
     private String[][] unitCosts;
 
     /**
-     * Suprimentos disponíveis em cada origem.
+     * Ofertas disponíveis em cada origem.
      */
     private String[] supplies;
 

@@ -43,7 +43,7 @@ public class WebController {
     /**
      * Exibe formulário para calculadora do Simplex.
      *
-     * @param model interface que contem atributos para realizar cálculos do
+     * @param model modelo que armazena os atributos exibidos pelo template do
      *              Simplex.
      * @return o template HTML contendo formulário do Simplex.
      */
@@ -60,7 +60,7 @@ public class WebController {
      * @param problem       um objeto contendo o problema de Simplex para calcular.
      * @param bindingResult interface que contém os resultados da validação do
      *                      formulário.
-     * @param model         interface que contem atributos para realizar cálculos do
+     * @param model         modelo que armazena os atributos exibidos pelo template do
      *                      Simplex.
      * @return o template HTML contendo o resultado do Simplex.
      */
@@ -81,7 +81,7 @@ public class WebController {
     /**
      * Exibe formulário para calculadora do problema de transporte.
      *
-     * @param model interface que contem atributos para realizar cálculos do
+     * @param model modelo que armazena os atributos exibidos pelo template do
      *              problema de transporte.
      * @return o template HTML contendo formulário do problema de transporte.
      */
@@ -99,7 +99,7 @@ public class WebController {
      *                      calcular.
      * @param bindingResult interface que contém os resultados da validação do
      *                      formulário.
-     * @param model         interface que contem atributos para realizar cálculos do
+     * @param model         modelo que armazena os atributos exibidos pelo template do
      *                      problema de transporte.
      * @return o template HTML contendo o resultado do problema de transporte.
      */

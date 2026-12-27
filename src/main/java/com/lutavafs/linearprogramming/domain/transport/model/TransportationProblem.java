@@ -13,10 +13,13 @@ import lombok.NoArgsConstructor;
  * <p>
  * Um problema de transporte é uma situação onde o objetivo é determinar a
  * quantidade de produtos a serem transportados de várias origens
- * {@code origins} para vários destinos {@code destinations}, minimizando ou
- * maximizando o custo total de transporte, enquanto satisfaz as restrições de
- * oferta e demanda.
- * 
+ * {@code origins} para vários destinos {@code destinations}, minimizando o
+ * custo ou maximizando o lucro, satisfazendo as restrições de oferta e demanda.
+ * <p>
+ * Caso o problema seja desbalanceado, o balanceamento é realizado durante a
+ * criação do {@link TransportationTableau}.
+ * </p>
+ *
  * @see OptimizationType
  */
 @NoArgsConstructor
@@ -30,21 +33,22 @@ public class TransportationProblem {
     private OptimizationType optimizationType;
 
     /**
-     * Matriz de custos do problema.
+     * Matriz de custos do problema. Na maximização, eles representam o lucro.
+     * Pode ter entre 2 a 12 origens e destinos.
      */
     @NotNull
     @Size(min = 2, max = 12)
     private double[][] costs;
 
     /**
-     * Vetor de ofertas das origens.
+     * Vetor de ofertas das origens. Pode ter entre 2 a 12 origens.
      */
     @NotNull
     @Size(min = 2, max = 12)
     private double[] origins;
 
     /**
-     * Vetor de demandas dos destinos.
+     * Vetor de demandas dos destinos. Podem ter entre 2 a 12 destinos.
      */
     @NotNull
     @Size(min = 2, max = 12)

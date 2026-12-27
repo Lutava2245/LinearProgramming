@@ -1,5 +1,7 @@
 package com.lutavafs.linearprogramming.domain.transport.model;
 
+import com.lutavafs.linearprogramming.domain.common.enums.OptimizationType;
+import com.lutavafs.linearprogramming.solver.impl.TransportationSolver;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 
@@ -26,7 +28,7 @@ public class TransportationTableau {
     private final double[][] costs;
 
     /**
-     * Vetor de suprimentos, onde cada elemento representa a quantidade disponível
+     * Vetor de ofertas, onde cada elemento representa a quantidade disponível
      * em uma origem.
      */
     private final double[] supplies;
@@ -54,17 +56,18 @@ public class TransportationTableau {
     private final BalanceInfo balanceInfo;
 
     /**
-     * Vetor de custos associados às origens.
+     * Potenciais U das origens. Nas células básicas, u[i] + v[j] = custo.
      */
     private double[] u;
 
     /**
-     * Vetor de custos associados aos destinos.
+     * Potenciais V das origens. Nas células básicas, u[i] + v[j] = custo.
      */
     private double[] v;
 
     /**
-     * Matriz de custos reduzidos.
+     * Matriz de custos reduzidos. Quando
+     * {@link OptimizationType#MAXIMIZATION}, seus sinais ficam trocados.
      */
     private double[][] reducedCosts;
 
