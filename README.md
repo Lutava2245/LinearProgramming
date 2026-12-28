@@ -22,7 +22,7 @@ de resolução.
 ## 🧮 Algoritmos Suportados
 
 * **Simplex:** Algoritmo para resolver problemas de programação linear com o Método Simplex. Para mais informações, leia o [Guia do Simplex](docs/simplex.md).
-* **Transporte:** [Em desenvolvimento].
+* **Transporte:** Algoritmo para resolver problemas de transporte com o Método MODI. Para mais informações, leia o [Guia de Transporte](docs/transport.md)
 
 ---
 
@@ -46,15 +46,16 @@ LinearProgramming/
 ├── src/main/java/com/lutavafs/linearprogramming
 │   ├── controller/      # WebController para as rotas do Thymeleaf
 │   ├── domain/
-│   │   ├── simplex/     # Models e Enums (StatusResult, SimplexProblem, Tableau)
-│   │   └── transport/   # Models depreciados do algoritmo de transporte
+|   |   ├── common/      # Models e Enums utilizadas em ambos os algoritmos (OptimizationType)
+│   │   ├── simplex/     # Models e Enums do simplex (SimplexStatusResult, SimplexTableau)
+│   │   └── transport/   # Models e Enums do modelo de transporte (TransportationStatusResult, TransportationTableau)
 │   ├── exception/       # Excessões personalizadas
 │   ├── handler/         # Tratamento Global de Exceções (GlobalExceptionHandler)
-│   ├── solver/          # Interface e suas implementações (SimplexSolver)
-│   └── util/            # Utilitários para formatação matemática
+│   ├── solver/          # Interface e suas implementações (SimplexSolver, TransportationSolver)
+│   └── util/            # Utilitários (MathHelper, ArrayHelper)
 ├── src/main/resources/
 │   ├── static/          # Arquivos estáticos (CSS, JS)
-│   └── templates/       # Templates HTML do Thymeleaf (index, simplex-result)
+│   └── templates/       # Templates HTML do Thymeleaf (index, transport, simplex-result)
 └── src/test/            # Testes dos Solvers e MockMvc dos Controllers
 ```
 
