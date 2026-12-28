@@ -19,6 +19,24 @@ de resolução.
 
 ---
 
+## 📸 Demonstração
+
+| Entrada do Simplex | Entrada do Transporte |
+| :---: | :---: |
+| <img width="1879" height="1088" alt="Programação Linear - Simplex" src="https://github.com/user-attachments/assets/c72448e7-6f35-47fd-8b26-9315d787f2ef" /> | <img width="1920" height="1080" alt="Programação Linear - Transporte" src="https://github.com/user-attachments/assets/05425876-e59c-4185-acae-b8c1e8e2d7d2" /> |
+
+<details>
+  <summary><b>🔍 Ver a tabela completa de iterações</b></summary>
+  <p align="center">
+    <h3>📸 Resultado do Simplex</h3>
+    <img width="1879" height="2340" alt="Programação Linear - Resultado do Simplex" src="https://github.com/user-attachments/assets/31f229bb-b45e-42cc-83f1-44cb3da93121" />
+    <br>
+    <h3>📸 Resultado do Transporte</h3>
+    <img width="1920" height="2852" alt="Programação Linear - Resultado do Transporte" src="https://github.com/user-attachments/assets/cef9cbc2-5471-4782-a84a-dd21abdd171c" />
+  </p>
+</details>
+
+
 ## 🧮 Algoritmos Suportados
 
 * **Simplex:** Algoritmo para resolver problemas de programação linear com o Método Simplex. Para mais informações, leia o [Guia do Simplex](docs/simplex.md).
