@@ -21,24 +21,31 @@ public class MathHelper {
      */
     public static final double EPSILON = 1e-9;
 
+    private MathHelper() {}
+
     /**
      * Formata um número do tipo {@code double} para um {@code String} formatado.
+     * <p>
+     * {@code NaN} e valores infinitos são convertidos em texto. Caso
+     * {@code |value| < epsilon}, será retornado {@code "0"}. Valores decimais são
+     * converidos para frações ({@code 0.5 → "1/2"}, {@code 2.0 → "2"}, etc.)
+     * </p>
      *
-     * @param valor valor numérico a ser formatado.
+     * @param value valor numérico a ser formatado.
      * @return um {@code String} formatado.
      */
-    public static String formatDouble(double valor) {
-        if (Double.isNaN(valor) || Double.isInfinite(valor))
-            return String.valueOf(valor);
+    public static String formatDouble(double value) {
+        if (Double.isNaN(value) || Double.isInfinite(value))
+            return String.valueOf(value);
 
-        if (Math.abs(valor) < EPSILON) {
+        if (Math.abs(value) < EPSILON) {
             return "0";
         }
 
         for (int d = 1; d <= 10000; d++) {
-            long n = Math.round(valor * d);
+            long n = Math.round(value * d);
 
-            if (Math.abs((double) n / d - valor) < EPSILON) {
+            if (Math.abs((double) n / d - value) < EPSILON) {
                 final long GCD = greatestCommonDivisor(n, d);
                 long simplifiedNum = n / GCD;
                 long simplifiedDen = d / GCD;
@@ -47,7 +54,7 @@ public class MathHelper {
             }
         }
 
-        return String.valueOf(valor);
+        return String.valueOf(value);
     }
 
     /**
@@ -55,9 +62,8 @@ public class MathHelper {
      *
      * @param a primeiro valor numérico.
      * @param b segundo valor numérico.
-     * @return valor de {@code a} se {@code b == 0},
-     *         caso contrário retorna a função recursiva com {@code b} e
-     *         {@code a % b}.
+     * @return valor absoluto de {@code a} se {@code b == 0}, caso contrário retorna
+     *         a função recursiva com {@code b} e {@code a % b}.
      */
     private static long greatestCommonDivisor(long a, long b) {
         return b == 0 ? Math.abs(a) : greatestCommonDivisor(b, a % b);

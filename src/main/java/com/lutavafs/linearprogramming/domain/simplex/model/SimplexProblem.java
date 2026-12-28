@@ -19,7 +19,6 @@ import com.lutavafs.linearprogramming.domain.common.enums.OptimizationType;
  * utilizando as variáveis dentro das limitações {@link Constraint},
  * é possível chegar no maior ou menor valor possível. O valor é representado
  * como {@code Z} para maximização ou {@code -Z} para minimização.
- * <p>
  *
  * @see OptimizationType
  * @see Constraint

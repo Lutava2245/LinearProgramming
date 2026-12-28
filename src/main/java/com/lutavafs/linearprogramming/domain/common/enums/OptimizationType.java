@@ -8,19 +8,18 @@ import lombok.RequiredArgsConstructor;
 /**
  * Representa os tipos de otimização para problemas de programação linear como
  * {@link SimplexProblem} e {@link TransportationProblem}.
- * <p>
- * Os tipos de otimização são:
- * <ul>
- * <li>{@link #MAXIMIZATION}: Um problema de Maximização.</li>
- * <li>{@link #MINIMIZATION}: Um problema de Minimização.</li>
- * </ul>
- * <p>
  */
 @RequiredArgsConstructor
 @Getter
 public enum OptimizationType {
+    /**
+     * Problema com objetivo de maximizar os ganhos.
+     */
     MAXIMIZATION("Maximização"),
+    /**
+     * Problema com objetivo de minizar os custos.
+     */
     MINIMIZATION("Minimização");
 
-    final String title;
+    private final String title;
 }

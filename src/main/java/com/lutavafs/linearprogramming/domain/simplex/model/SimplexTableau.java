@@ -22,6 +22,10 @@ import lombok.Setter;
  * <p>
  * O estado de cada variável (se pertence à base ou não) muda dinamicamente a
  * cada pivoteamento.
+ * 
+ * @see SimplexSolver
+ * @see Constraint
+ * @see BigMCoefficient
  */
 @RequiredArgsConstructor
 @Getter

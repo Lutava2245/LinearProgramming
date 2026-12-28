@@ -17,7 +17,6 @@ import java.util.Collections;
  * <p>
  * Esta classe é responsável por centralizar o tratamento de exceções,
  * fornecendo os recursos necessários para renderizar a página sem a quebrar.
- * <p>
  */
 @ControllerAdvice
 public class GlobalExceptionHandler {
@@ -48,11 +47,12 @@ public class GlobalExceptionHandler {
 
     /**
      * Trata exceções do tipo {@code TransportationConvergenceException}, retornando
-     * um {@link TransportationResult} vazio com o status {@code DEGENERATE_CYCLING}.
+     * um {@link TransportationResult} com informações relevantes e status
+     * {@code DEGENERATE_CYCLING}.
      * 
      * @param ex    exceção do tipo {@code TransportationConvergenceException}
      *              lançada.
-     * @param model interface que contem atributos para renderizar a página.
+     * @param model interface que contém atributos para renderizar a página.
      * @return o template HTML do resultado do transporte contendo o
      *         {@link TransportationResult} vazio com o status.
      */
@@ -62,7 +62,7 @@ public class GlobalExceptionHandler {
                 ex.getIterations(),
                 Collections.emptyList(),
                 ex.getBalanceInfo(),
-                ex.getTableauHeader(),
+                ex.getHeader(),
                 TransportationStatusResult.DEGENERATE_CYCLING.getTitle(),
                 "-",
                 "NA");
@@ -70,6 +70,6 @@ public class GlobalExceptionHandler {
         model.addAttribute("transportationResult", errorResult);
         model.addAttribute("errorMessage", ex.getMessage());
 
-        return "transportation-result";
+        return "transport-result";
     }
 }

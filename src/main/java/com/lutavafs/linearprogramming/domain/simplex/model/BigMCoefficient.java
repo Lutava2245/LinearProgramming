@@ -17,7 +17,7 @@ import java.util.Objects;
  * por um valor alto fictício de {@code M} como penalidade, fazendo o
  * algoritmo tentar zerar e expulsar as artificiais e garantindo a
  * viabilidade matemática do cálculo.
- * <p>
+ * </p>
  *
  * @param value valor numérico real do coeficiente do Tableau.
  * @param bigM  número de valores artificiais {@code M} do coeficiente do

@@ -1,5 +1,10 @@
 package com.lutavafs.linearprogramming.solver.impl;
 
+import java.util.*;
+
+import org.jspecify.annotations.NonNull;
+import org.springframework.stereotype.Service;
+
 import com.lutavafs.linearprogramming.domain.common.enums.OptimizationType;
 import com.lutavafs.linearprogramming.domain.simplex.enums.ConstraintType;
 import com.lutavafs.linearprogramming.domain.simplex.enums.SimplexStatusResult;
@@ -7,10 +12,6 @@ import com.lutavafs.linearprogramming.domain.simplex.model.*;
 import com.lutavafs.linearprogramming.exception.SimplexConvergenceException;
 import com.lutavafs.linearprogramming.solver.Solver;
 import com.lutavafs.linearprogramming.util.MathHelper;
-import org.jspecify.annotations.NonNull;
-import org.springframework.stereotype.Service;
-
-import java.util.*;
 
 /**
  * Classe que realiza os cálculos do Simplex.
@@ -34,8 +35,9 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
     /**
      * Calcula o resultado do Simplex para um problema de Simplex dado.
      * <p>
-     * O cálculo do Simplex envolve a criação do {@link SimplexTableau} inicial, a iteração
-     * através de {@link SimplexIteration}, e a determinação do {@link SimplexStatusResult}.
+     * O cálculo do Simplex envolve a criação do {@link SimplexTableau} inicial, a
+     * iteração através de {@link SimplexIteration}, e a determinação do
+     * {@link SimplexStatusResult}.
      * </p>
      * 
      * @param problem problema de Simplex a ser resolvido.
@@ -59,8 +61,8 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
     }
 
     /**
-     * Cria o {@link SimplexTableau} inicial para o problema de Programação Linear no
-     * Método Simplex.
+     * Cria o {@link SimplexTableau} inicial para o problema de Programação Linear
+     * no Método Simplex.
      * <p>
      * O processo de construção compreende as seguintes etapas:
      * <ol>
@@ -78,8 +80,8 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      * variáveis básicas iniciais.</li>
      * </ol>
      * 
-     * @param problem o problema de Programação Linear para o qual o tableau será
-     *                criado.
+     * @param problem o problema de simplex para o qual o tableau será criado.
+     * @return o tableau inicial criado
      */
     protected SimplexTableau createTableau(SimplexProblem problem) {
         int numX = problem.getObjectiveFunction().length;
@@ -231,13 +233,15 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      * </p>
      * 
      * @param problem    problema de Simplex a ser iterado.
+     * @param tableau    tabela Simplex que será iterado
      * @param iterations lista para armazenar as iterações do processo de Simplex.
      * @return o status do resultado após a iteração.
      * @see SimplexTableau#pivot()
      * @see #findPivotColumn(SimplexTableau)
      * @see #findPivotRow(SimplexTableau)
      */
-    protected SimplexStatusResult iterate(SimplexProblem problem, SimplexTableau tableau, List<SimplexIteration> iterations) {
+    protected SimplexStatusResult iterate(SimplexProblem problem, SimplexTableau tableau,
+            List<SimplexIteration> iterations) {
         int currentIteration = 0;
 
         while (currentIteration < MAX_ITERATIONS) {
@@ -352,8 +356,8 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      * 
      * @param problem problema de Simplex para o qual a iteração será retornada.
      * @param title   título da iteração ("Inicial", "Iteração", "Final").
-     * @return uma instância de {@link SimplexIteration} representando a iteração atual do
-     *         processo de Simplex.
+     * @return uma instância de {@link SimplexIteration} representando a iteração
+     *         atual do processo de Simplex.
      */
     private SimplexIteration getIteration(SimplexProblem problem, SimplexTableau tableau, String title) {
         String[] rowNames = new String[tableau.getMatrix().length + 1];
@@ -406,7 +410,8 @@ public class SimplexSolver implements Solver<SimplexProblem, SimplexResult> {
      *         do
      *         processo de Simplex.
      */
-    private SimplexResult getResult(SimplexProblem problem, SimplexTableau tableau, List<SimplexIteration> iterations, SimplexStatusResult status) {
+    private SimplexResult getResult(SimplexProblem problem, SimplexTableau tableau, List<SimplexIteration> iterations,
+            SimplexStatusResult status) {
         final int rightHandColumn = tableau.getColumnNames().length - 1;
         Map<String, String> variableValues = getVariableValues(tableau);
 

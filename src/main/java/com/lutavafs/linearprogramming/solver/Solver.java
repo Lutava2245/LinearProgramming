@@ -7,5 +7,11 @@ package com.lutavafs.linearprogramming.solver;
  * @param <R> classe representando o resultado após os cálculos.
  */
 public interface Solver<P, R> {
+    /**
+     * Calcula o resultado de um problema de Programação Linar dado.
+     *
+     * @param problem problema a ser resolvido.
+     * @return o resultado do problema.
+     */
     R calculate(P problem);
 }

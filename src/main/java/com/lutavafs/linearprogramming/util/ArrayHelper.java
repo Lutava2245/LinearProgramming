@@ -6,6 +6,8 @@ import java.util.Arrays;
  * Utilitário para operações com arrays.
  */
 public class ArrayHelper {
+    private ArrayHelper() {}
+
     /**
      * Cria uma cópia profunda de um array bidimensional de {@code double}.
      * 

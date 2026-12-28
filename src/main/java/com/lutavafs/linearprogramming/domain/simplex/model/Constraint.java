@@ -15,7 +15,6 @@ import lombok.NonNull;
  * Restrições são limitações impostas ao problema. Cada restrição define
  * uma regra que a combinação das variáveis deve respeitar para que a solução
  * seja considerada viável.
- * <p>
  *
  * @see ConstraintType
  */

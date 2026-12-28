@@ -4,17 +4,18 @@ import com.lutavafs.linearprogramming.domain.simplex.model.Constraint;
 
 /**
  * Representa os tipos de restrição de uma {@link Constraint}.
- * <p>
- * Os tipos de restrição são:
- * <ul>
- * <li>{@link #LESS_EQUAL}: Uma restrição menor ou igual (&#8804;).</li>
- * <li>{@link #GREATER_EQUAL}: Uma restrição maior ou igual (&#8805;).</li>
- * <li>{@link #EQUAL}: Uma restrição de igualdade (=).</li>
- * </ul>
- * <p>
  */
 public enum ConstraintType {
+    /**
+     * Restrição menor ou igual (&#8804;).
+     */
     LESS_EQUAL,
+    /**
+     * Restrição maior ou igual (&#8805;).
+     */
     GREATER_EQUAL,
+    /**
+     * Restrição de igualdade (=).
+     */
     EQUAL
 }
