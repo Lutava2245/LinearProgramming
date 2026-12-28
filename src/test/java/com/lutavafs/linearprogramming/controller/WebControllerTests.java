@@ -4,6 +4,7 @@ import com.lutavafs.linearprogramming.domain.simplex.model.SimplexProblem;
 import com.lutavafs.linearprogramming.domain.simplex.model.SimplexResult;
 import com.lutavafs.linearprogramming.exception.SimplexConvergenceException;
 import com.lutavafs.linearprogramming.solver.impl.SimplexSolver;
+import com.lutavafs.linearprogramming.solver.impl.TransportationSolver;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,6 +33,9 @@ public class WebControllerTests {
 
     @MockitoBean
     private SimplexSolver solver;
+
+    @MockitoBean
+    private TransportationSolver transportationSolver;
 
     @Test
     @DisplayName("Deve renderizar o resultado correto quando receber um problema de Simplex")
