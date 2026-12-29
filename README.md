@@ -1,6 +1,6 @@
 # Linear Programming
 
-![Java 21](https://img.shields.io/badge/Java-21-blue)
+![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Spring Boot 4.1.0](https://img.shields.io/badge/Spring%20Boot-4.1.0-brightgreen)
 ![Thymeleaf](https://img.shields.io/badge/Template-Thymeleaf-005F0F)
 ![TailwindCSS](https://img.shields.io/badge/Style-TailwindCSS-06B6D4)
@@ -84,7 +84,7 @@ LinearProgramming/
 ### Pré-requisitos
 
 Certifique-se de ter as seguintes ferramentas instaladas no seu ambiente:
-* **Java 21** (recomenda-se fortemente a utilização da distribuição Temurin ou OpenJDK)
+* **Java 25** (recomenda-se fortemente a utilização da distribuição Temurin ou OpenJDK)
 * **Maven 3.9+** (para o gerenciamento completo das dependências)
 
 ### Passo a Passo
